@@ -1,0 +1,6 @@
+rule "axgate_r6_3_ip_nat_dst"
+when
+  has_field("axgate_nat_dst") AND to_string($message.axgate_nat_dst) != "0.0.0.0" AND is_ip(to_ip($message.axgate_nat_dst))
+then
+  set_field("axgate_destination_nat_ip", to_string(to_ip($message.axgate_nat_dst)));
+end

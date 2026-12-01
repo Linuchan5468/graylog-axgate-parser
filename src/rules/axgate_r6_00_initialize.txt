@@ -1,0 +1,9 @@
+rule "axgate_r6_00_initialize"
+when
+  has_field("message")
+then
+  set_field("axgate_vendor", "AXGATE");
+  set_field("axgate_parser_version", "1.4");
+  set_field("axgate_parse_status", "unrecognized");
+  set_field("axgate_log_type", "unknown");
+end

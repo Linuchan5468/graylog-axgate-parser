@@ -1,0 +1,6 @@
+rule "axgate_r6_3_event_login"
+when
+  has_field("axgate_action") AND starts_with(to_string($message.axgate_action), "login:")
+then
+  set_field("axgate_event_action", "login");
+end

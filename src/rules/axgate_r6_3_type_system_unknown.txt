@@ -1,0 +1,6 @@
+rule "axgate_r6_3_type_system_unknown"
+when
+  has_field("axgate_msg") AND to_string($message.axgate_program) != "dhcpd" AND to_string($message.axgate_program) != "IMI"
+then
+  set_field("axgate_log_type", "system_message");
+end

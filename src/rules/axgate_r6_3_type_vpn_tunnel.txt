@@ -1,0 +1,6 @@
+rule "axgate_r6_3_type_vpn_tunnel"
+when
+  has_field("axgate_ver") AND has_field("axgate_stime") AND has_field("axgate_etime") AND has_field("axgate_proto") AND has_field("axgate_local_addr") AND has_field("axgate_remote_addr") AND has_field("axgate_prof_id") AND has_field("axgate_vd_id") AND has_field("axgate_detail")
+then
+  set_field("axgate_log_type", "vpn_tunnel");
+end

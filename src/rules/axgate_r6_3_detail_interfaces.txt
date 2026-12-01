@@ -1,0 +1,10 @@
+rule "axgate_r6_3_detail_interfaces"
+when
+  has_field("axgate_detail") AND regex("\\(in:([^\\[]+)\\[([^\\]]+)\\]->out:([^\\[]+)\\[([^\\]]+)\\]\\)", to_string($message.axgate_detail)).matches == true
+then
+  let r = regex("\\(in:([^\\[]+)\\[([^\\]]+)\\]->out:([^\\[]+)\\[([^\\]]+)\\]\\)", to_string($message.axgate_detail), ["ingress_interface", "detail_source_zone", "egress_interface", "detail_destination_zone"]);
+  set_field("axgate_ingress_interface", to_string(r["ingress_interface"]));
+  set_field("axgate_detail_source_zone", to_string(r["detail_source_zone"]));
+  set_field("axgate_egress_interface", to_string(r["egress_interface"]));
+  set_field("axgate_detail_destination_zone", to_string(r["detail_destination_zone"]));
+end

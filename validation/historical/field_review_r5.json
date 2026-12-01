@@ -1,0 +1,8 @@
+{
+  "compared_value_differences": {},
+  "fields_not_in_csv_columns": [
+    "axgate_event_family"
+  ],
+  "scope": "Existing CSV values cross-checked where exported; renamed output checked in local model. No server replay.",
+  "note": "Missing CSV columns do not prove missing indexed fields. Original message/full_message retain raw vendor data."
+}

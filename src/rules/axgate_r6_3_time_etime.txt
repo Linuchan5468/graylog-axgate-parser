@@ -1,0 +1,7 @@
+rule "axgate_r6_3_time_etime"
+when
+  has_field("axgate_etime") AND regex("^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$", to_string($message.axgate_etime)).matches == true
+then
+  let d = parse_date(value: to_string($message.axgate_etime), pattern: "yyyy-MM-dd HH:mm:ss", timezone: "Asia/Seoul");
+  set_field("axgate_session_end", d);
+end

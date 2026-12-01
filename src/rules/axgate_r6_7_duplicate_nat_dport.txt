@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_nat_dport"
+when
+  has_field("dstnatport")
+then
+  remove_single_field("axgate_nat_dport");
+end

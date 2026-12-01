@@ -1,0 +1,6 @@
+rule "axgate_r6_42_bytes"
+when
+  has_field("axgate_sent_bytes") AND has_field("axgate_received_bytes")
+then
+  set_field("axgate_total_bytes", to_long($message.axgate_sent_bytes) + to_long($message.axgate_received_bytes));
+end

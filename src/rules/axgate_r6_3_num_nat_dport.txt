@@ -1,0 +1,6 @@
+rule "axgate_r6_3_num_nat_dport"
+when
+  has_field("axgate_nat_dport") AND regex("^[0-9]{1,18}$", to_string($message.axgate_nat_dport)).matches == true
+then
+  set_field("axgate_destination_nat_port", to_long($message.axgate_nat_dport));
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_security_lvl"
+when
+  has_field("securitylevel")
+then
+  remove_single_field("axgate_security_lvl");
+end

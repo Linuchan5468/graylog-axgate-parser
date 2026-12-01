@@ -1,0 +1,8 @@
+rule "axgate_r6_11_find_record"
+when
+  has_field("axgate_vendor") AND regex("(?s)(?:^|\\s)(?:[A-Za-z0-9_.-]+(?:\\[[0-9]+\\])?:\\s*)?(ver:[0-9]+,.*)$", to_string($message.message)).matches == true
+then
+  let r = regex("(?s)(?:^|\\s)(?:[A-Za-z0-9_.-]+(?:\\[[0-9]+\\])?:\\s*)?(ver:[0-9]+,.*)$", to_string($message.message), ["record"]);
+  set_field("axgate_record", to_string(r["record"]));
+  set_field("axgate_parse_status", "partial");
+end

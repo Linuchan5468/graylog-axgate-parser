@@ -1,0 +1,6 @@
+rule "axgate_r6_24_program_metadata"
+when
+  NOT has_field("axgate_program") AND has_field("application_name")
+then
+  set_field("axgate_program", to_string($message.application_name));
+end

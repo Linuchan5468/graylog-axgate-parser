@@ -1,0 +1,6 @@
+rule "axgate_r6_3_type_open"
+when
+  has_field("axgate_oper") AND to_string($message.axgate_oper) == "open"
+then
+  set_field("axgate_log_type", "session_open");
+end

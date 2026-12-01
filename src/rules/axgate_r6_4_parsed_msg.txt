@@ -1,0 +1,6 @@
+rule "axgate_r6_4_parsed_msg"
+when
+  has_field("axgate_ver") AND has_field("axgate_msg")
+then
+  set_field("axgate_parse_status", "parsed");
+end

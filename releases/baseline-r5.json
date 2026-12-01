@@ -1,0 +1,2983 @@
+{
+  "v": "1",
+  "id": "fafdc438-9dc9-52f0-85f9-688d846bb7ea",
+  "rev": 5,
+  "name": "AXGATE Syslog Parser for Graylog 7.1.9",
+  "summary": "105 pipeline rules and one nine-stage pipeline; compact conventional field names.",
+  "description": "Revision 5, parser 1.4: conventional srcip/dstip/srcport/dstport/sentbyte/rcvdbyte fields; preserves all NAT values, IDs, authentication data and original zones; removes only explicitly identified duplicates after successful parsing. Raw message/full_message are preserved. Syntax checked against Graylog 7.1.9 grammar. Connect AXGATE syslog parser r5 only to the dedicated AXGATE stream and disconnect older parsers. Server runtime validation has not been performed.",
+  "vendor": "Local AXGATE log analysis",
+  "url": "",
+  "server_version": "7.1.9",
+  "parameters": [],
+  "entities": [
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "95bad464-4a25-5030-a3ac-ab1a27004c4e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_00_initialize"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_00_initialize"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_00_initialize\"\nwhen\n  has_field(\"message\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\n  set_field(\"axgate_parser_version\", \"1.4\");\n  set_field(\"axgate_parse_status\", \"unrecognized\");\n  set_field(\"axgate_log_type\", \"unknown\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "225adbdc-5f73-5ff5-bbc5-b3fee80866ac",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_10_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_10_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_10_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "cb206f8b-c375-5244-bd90-05c817db75cd",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_20_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_20_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_20_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f50e0a1e-a472-58be-842c-07461220a1c7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_30_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_30_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_30_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3835092a-1d75-5542-87e5-a2c90af137c1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_40_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_40_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_40_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "0f257cb4-19fd-52b7-a19d-4040f9686433",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_50_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_50_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_50_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bb89cead-205c-5c6e-880f-9b91c5cbd17d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_11_find_record"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_11_find_record"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_11_find_record\"\nwhen\n  has_field(\"axgate_vendor\") AND regex(\"(?s)(?:^|\\\\s)(?:[A-Za-z0-9_.-]+(?:\\\\[[0-9]+\\\\])?:\\\\s*)?(ver:[0-9]+,.*)$\", to_string($message.message)).matches == true\nthen\n  let r = regex(\"(?s)(?:^|\\\\s)(?:[A-Za-z0-9_.-]+(?:\\\\[[0-9]+\\\\])?:\\\\s*)?(ver:[0-9]+,.*)$\", to_string($message.message), [\"record\"]);\n  set_field(\"axgate_record\", to_string(r[\"record\"]));\n  set_field(\"axgate_parse_status\", \"partial\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4638f2ed-6bde-5b82-a080-d6036d6a2ec1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_12_program_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_12_program_message"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_12_program_message\"\nwhen\n  has_field(\"axgate_vendor\") AND regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message)).matches == true\nthen\n  let r = regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message), [\"program\"]);\n  set_field(\"axgate_program\", to_string(r[\"program\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fdfd27f1-e6e2-5487-b44e-7a43c79057a3",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_13_program_full_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_13_program_full_message"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_13_program_full_message\"\nwhen\n  has_field(\"axgate_vendor\") AND has_field(\"full_message\") AND (regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message)).matches == false) AND regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.full_message)).matches == true\nthen\n  let r = regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.full_message), [\"program\"]);\n  set_field(\"axgate_program\", to_string(r[\"program\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "868354d4-f30c-5eb6-97ca-46cba4fa102a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_24_program_metadata"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_24_program_metadata"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_24_program_metadata\"\nwhen\n  NOT has_field(\"axgate_program\") AND has_field(\"application_name\")\nthen\n  set_field(\"axgate_program\", to_string($message.application_name));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "535e673d-e9a9-59f7-8487-a1d8e543a709",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_21_extract_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_21_extract_message"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_21_extract_message\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,stime:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),message:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),message:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"message\");\n  set_field(\"axgate_parse_status\", \"partial\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "72b911b9-40c5-5d47-8dcc-dcbce57515fb",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_22_extract_action"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_22_extract_action"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_22_extract_action\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,time:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),action:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),action:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"action\");\n  set_field(\"axgate_parse_status\", \"partial\");\n  set_field(\"axgate_action\", to_string(r[\"detail\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ccca298d-cd5c-551d-a3cc-876417394d7b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_23_extract_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_23_extract_msg"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_23_extract_msg\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,msg:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),msg:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),msg:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"msg\");\n  set_field(\"axgate_parse_status\", \"partial\");\n  set_field(\"axgate_msg\", to_string(r[\"detail\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8e9ccd92-c459-50d5-9c59-e586daf0d6d7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_sport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_sport\"\nwhen\n  has_field(\"axgate_sport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_sport)).matches == true\nthen\n  set_field(\"axgate_source_port\", to_long($message.axgate_sport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d13d59ed-683e-5c8d-afe1-1a98b8259c8a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_dport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_dport\"\nwhen\n  has_field(\"axgate_dport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_dport)).matches == true\nthen\n  set_field(\"axgate_destination_port\", to_long($message.axgate_dport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "302256aa-a868-57a2-bdde-179d286ad75f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_nat_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_nat_sport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_nat_sport\"\nwhen\n  has_field(\"axgate_nat_sport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_nat_sport)).matches == true\nthen\n  set_field(\"axgate_source_nat_port\", to_long($message.axgate_nat_sport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c30cf79b-904e-50cf-b11f-71a7caccec0d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_nat_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_nat_dport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_nat_dport\"\nwhen\n  has_field(\"axgate_nat_dport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_nat_dport)).matches == true\nthen\n  set_field(\"axgate_destination_nat_port\", to_long($message.axgate_nat_dport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c96f7d2f-8407-5c4f-8090-68a46a201aec",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_s_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_s_pkts"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_s_pkts\"\nwhen\n  has_field(\"axgate_s_pkts\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_s_pkts)).matches == true\nthen\n  set_field(\"axgate_sent_packets\", to_long($message.axgate_s_pkts));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a08a604e-f689-58d5-a783-a8d68aefecc9",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_r_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_r_pkts"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_r_pkts\"\nwhen\n  has_field(\"axgate_r_pkts\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_r_pkts)).matches == true\nthen\n  set_field(\"axgate_received_packets\", to_long($message.axgate_r_pkts));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "9b9ba864-12c2-51b2-9e6a-f302a79f868b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_s_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_s_bytes"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_s_bytes\"\nwhen\n  has_field(\"axgate_s_bytes\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_s_bytes)).matches == true\nthen\n  set_field(\"axgate_sent_bytes\", to_long($message.axgate_s_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "313980c8-b058-5def-85f3-c810992c8a4d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_r_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_r_bytes"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_r_bytes\"\nwhen\n  has_field(\"axgate_r_bytes\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_r_bytes)).matches == true\nthen\n  set_field(\"axgate_received_bytes\", to_long($message.axgate_r_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d595faba-c09e-5589-9863-496b330d033b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_proto"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_proto"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_proto\"\nwhen\n  has_field(\"axgate_proto\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_proto)).matches == true\nthen\n  set_field(\"axgate_ip_protocol_number\", to_long($message.axgate_proto));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "cb1dec88-b785-5d0f-a6d7-7ea9cee2e371",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_rule_pri"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_rule_pri"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_rule_pri\"\nwhen\n  has_field(\"axgate_rule_pri\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_rule_pri)).matches == true\nthen\n  set_field(\"axgate_rule_priority\", to_long($message.axgate_rule_pri));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "73e09969-1be7-5912-8c6a-3beded968b10",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_num_security_lvl"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_num_security_lvl"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_num_security_lvl\"\nwhen\n  has_field(\"axgate_security_lvl\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_security_lvl)).matches == true\nthen\n  set_field(\"axgate_security_level\", to_long($message.axgate_security_lvl));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bd6c3212-5ed7-5583-8268-58bf999d04b6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_src"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_src\"\nwhen\n  has_field(\"axgate_src\") AND to_string($message.axgate_src) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_src))\nthen\n  set_field(\"axgate_source_ip\", to_ip($message.axgate_src));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b4d1a4dd-915e-57f7-b475-b901f410235a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_dst"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_dst\"\nwhen\n  has_field(\"axgate_dst\") AND to_string($message.axgate_dst) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_dst))\nthen\n  set_field(\"axgate_destination_ip\", to_ip($message.axgate_dst));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "66fcf883-223e-5481-856a-7163bfc895d9",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_nat_src"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_nat_src\"\nwhen\n  has_field(\"axgate_nat_src\") AND to_string($message.axgate_nat_src) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_nat_src))\nthen\n  set_field(\"axgate_source_nat_ip\", to_ip($message.axgate_nat_src));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d3f387b5-6a0a-5f4d-a02d-f71a0698babc",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_nat_dst"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_nat_dst\"\nwhen\n  has_field(\"axgate_nat_dst\") AND to_string($message.axgate_nat_dst) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_nat_dst))\nthen\n  set_field(\"axgate_destination_nat_ip\", to_ip($message.axgate_nat_dst));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ca7dc4c3-a177-591d-9b60-9b3d3a110248",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_host"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_host"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_host\"\nwhen\n  has_field(\"axgate_host\") AND to_string($message.axgate_host) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_host))\nthen\n  set_field(\"axgate_client_ip\", to_ip($message.axgate_host));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d5483d7c-ef04-5b2f-8855-2ab2aeeeb444",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_local_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_local_addr"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_local_addr\"\nwhen\n  has_field(\"axgate_local_addr\") AND to_string($message.axgate_local_addr) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_local_addr))\nthen\n  set_field(\"axgate_tunnel_local_ip\", to_ip($message.axgate_local_addr));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "29c62a17-69ff-5d0e-ac24-ea1b05ed4c07",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_ip_remote_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_ip_remote_addr"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_ip_remote_addr\"\nwhen\n  has_field(\"axgate_remote_addr\") AND to_string($message.axgate_remote_addr) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_remote_addr))\nthen\n  set_field(\"axgate_tunnel_remote_ip\", to_ip($message.axgate_remote_addr));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a0d8a91c-7aec-55ee-a59a-fc3f3978a006",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_zero_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_zero_nat_src"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_zero_nat_src\"\nwhen\n  has_field(\"axgate_nat_src\") AND to_string($message.axgate_nat_src) == \"0.0.0.0\"\nthen\n  set_field(\"axgate_source_nat_ip\", to_ip(\"0.0.0.0\"));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "89d4da5f-9ee7-5b28-b544-8c7f94696e4e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_zero_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_zero_nat_dst"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_zero_nat_dst\"\nwhen\n  has_field(\"axgate_nat_dst\") AND to_string($message.axgate_nat_dst) == \"0.0.0.0\"\nthen\n  set_field(\"axgate_destination_nat_ip\", to_ip(\"0.0.0.0\"));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "be55eecc-46ce-5d4e-beba-316757f7f2fb",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_time_stime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_time_stime"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_time_stime\"\nwhen\n  has_field(\"axgate_stime\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_stime)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_stime), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_session_start\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2452b50f-5e62-5783-9c11-b1aa50e78cd3",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_time_etime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_time_etime"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_time_etime\"\nwhen\n  has_field(\"axgate_etime\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_etime)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_etime), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_session_end\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "554a2e54-eb72-5a71-bb45-9b3ec3b54360",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_time_time"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_time_time"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_time_time\"\nwhen\n  has_field(\"axgate_time\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_time)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_time), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_event_time\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4ff2a4b5-43ff-5e00-99f8-c1462a05cc8d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_1"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_1"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_1\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"1\"\nthen\n  set_field(\"axgate_transport\", \"icmp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d98e843f-f9bd-52f5-8053-85b54b7c99fb",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_2"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_2"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_2\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"2\"\nthen\n  set_field(\"axgate_transport\", \"igmp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "642ca3be-26b0-5df0-8cff-b957afcadfd4",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_6"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_6"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_6\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"6\"\nthen\n  set_field(\"axgate_transport\", \"tcp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fb0ba64d-a2fc-5cbb-af1b-f272eb4ae511",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_17"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_17"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_17\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"17\"\nthen\n  set_field(\"axgate_transport\", \"udp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4390ff8a-08e9-52bc-8ed3-9e337a928e9a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_47"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_47"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_47\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"47\"\nthen\n  set_field(\"axgate_transport\", \"gre\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b11fadb2-50ed-51b6-a163-dbdac822bd7f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_50"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_50"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_50\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"50\"\nthen\n  set_field(\"axgate_transport\", \"esp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "93a3ef5a-e983-56ef-bcff-a1fb073fe6bf",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_51"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_51"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_51\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"51\"\nthen\n  set_field(\"axgate_transport\", \"ah\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ec7bd0ad-934b-5497-878a-592b5f30a2a8",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_protocol_58"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_protocol_58"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_protocol_58\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"58\"\nthen\n  set_field(\"axgate_transport\", \"icmpv6\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "672d59bd-7a98-572c-9b19-9b25828690aa",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_action_pass"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_action_pass"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_action_pass\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"pass\"\nthen\n  set_field(\"axgate_policy_action\", \"allow\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e8b31267-4365-536a-8b7f-33982e4d6d1c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_action_drop"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_action_drop"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_action_drop\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"drop\"\nthen\n  set_field(\"axgate_policy_action\", \"deny\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a19829f1-f1eb-5033-adc8-808e284f29f0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_open"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_open"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_open\"\nwhen\n  has_field(\"axgate_oper\") AND to_string($message.axgate_oper) == \"open\"\nthen\n  set_field(\"axgate_log_type\", \"session_open\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b0c40ea4-7f52-50cf-98a5-2d55668e41e0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_close"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_close"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_close\"\nwhen\n  has_field(\"axgate_oper\") AND to_string($message.axgate_oper) == \"close\"\nthen\n  set_field(\"axgate_log_type\", \"session_close\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "93694478-42a8-5b59-9b63-ebf0d7304a68",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_drop"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_drop"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_drop\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"drop\" AND to_string($message.axgate_oper) != \"open\" AND to_string($message.axgate_oper) != \"close\"\nthen\n  set_field(\"axgate_log_type\", \"traffic_deny\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f23fa50d-f685-5d8d-86f5-8cd2f9b57f0e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_user_auth"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_user_auth"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_user_auth\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_type\") AND has_field(\"axgate_username\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_log_type\", \"user_auth\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bed61b74-8a54-5184-915a-25da5c65642c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_4_parsed_user_auth"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_4_parsed_user_auth"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_4_parsed_user_auth\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_type\") AND has_field(\"axgate_username\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "7d639e2a-3b10-53aa-b47b-ecdcb4323b14",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_admin_audit"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_admin_audit"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_admin_audit\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_sev\") AND has_field(\"axgate_type\") AND has_field(\"axgate_user\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_log_type\", \"admin_audit\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "95eb3d6b-c24d-50ce-812f-83e1291c178f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_4_parsed_admin_audit"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_4_parsed_admin_audit"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_4_parsed_admin_audit\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_sev\") AND has_field(\"axgate_type\") AND has_field(\"axgate_user\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bf4dff3e-d66e-557a-9b58-69d2774fb6eb",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_vpn_tunnel"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_vpn_tunnel"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_vpn_tunnel\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_etime\") AND has_field(\"axgate_proto\") AND has_field(\"axgate_local_addr\") AND has_field(\"axgate_remote_addr\") AND has_field(\"axgate_prof_id\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_log_type\", \"vpn_tunnel\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c15ab517-b9d2-594c-99a7-855cf4243db2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_4_parsed_vpn_tunnel"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_4_parsed_vpn_tunnel"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_4_parsed_vpn_tunnel\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_etime\") AND has_field(\"axgate_proto\") AND has_field(\"axgate_local_addr\") AND has_field(\"axgate_remote_addr\") AND has_field(\"axgate_prof_id\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4496116d-48c3-502d-9f7b-1edbb98439bf",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_dhcp"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_dhcp"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_dhcp\"\nwhen\n  has_field(\"axgate_msg\") AND has_field(\"axgate_program\") AND to_string($message.axgate_program) == \"dhcpd\"\nthen\n  set_field(\"axgate_log_type\", \"dhcp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fec20806-3518-5414-b163-25ee841d2b91",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_imi"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_imi"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_imi\"\nwhen\n  has_field(\"axgate_msg\") AND has_field(\"axgate_program\") AND to_string($message.axgate_program) == \"IMI\"\nthen\n  set_field(\"axgate_log_type\", \"imi\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f32470fe-2d06-54d4-8adb-cd53f1282e8c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_type_system_unknown"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_type_system_unknown"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_type_system_unknown\"\nwhen\n  has_field(\"axgate_msg\") AND to_string($message.axgate_program) != \"dhcpd\" AND to_string($message.axgate_program) != \"IMI\"\nthen\n  set_field(\"axgate_log_type\", \"system_message\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "17727f0a-8b18-58f1-bccb-44b860824af0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_4_parsed_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_4_parsed_msg"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_4_parsed_msg\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_msg\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "40e1e13d-9b46-5f02-9c9e-d878ab7c1c3b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_login"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_login"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_login\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"login:\")\nthen\n  set_field(\"axgate_event_action\", \"login\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e53c7717-8ab3-57bb-b71a-efca373b8db2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_logout"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_logout"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_logout\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"logout:\")\nthen\n  set_field(\"axgate_event_action\", \"logout\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "36fa425c-755c-5dfb-9f32-1a8b29baa3c0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_authentication"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_authentication"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_authentication\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"authentication:\")\nthen\n  set_field(\"axgate_event_action\", \"authentication\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4bc87e27-d68a-5770-9bda-e663d9a4630e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_update"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_update"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_update\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"update:\")\nthen\n  set_field(\"axgate_event_action\", \"update\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c8a7e5cd-6565-5d00-b563-5dd533b1efcf",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_execute"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_execute"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_execute\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"execute:\")\nthen\n  set_field(\"axgate_event_action\", \"execute\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e36d3c5b-8943-5489-9906-10b579efd349",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_change_otp_key"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_change_otp_key"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_change_otp_key\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"change otp key:\")\nthen\n  set_field(\"axgate_event_action\", \"change_otp_key\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ee791ae1-4ba9-54af-bd76-3b833880ca22",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_change_password"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_change_password"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_change_password\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"change password:\")\nthen\n  set_field(\"axgate_event_action\", \"change_password\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a7467060-5d78-5dda-b38e-32643063583d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_event_family"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_event_family"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_event_family\"\nwhen\n  has_field(\"axgate_action\") AND regex(\"^([^:]+)(?::|$)\", to_string($message.axgate_action)).matches == true\nthen\n  let r = regex(\"^([^:]+)(?::|$)\", to_string($message.axgate_action), [\"family\"]);\n  set_field(\"axgate_event_family\", regex_replace(\"^\\\\s+|\\\\s+$\", to_string(r[\"family\"]), \"\"));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3a3d965a-b148-511d-990c-6d66bc506078",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_auth_failure"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_auth_failure"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_auth_failure\"\nwhen\n  has_field(\"axgate_action\") AND (has_field(\"axgate_username\") OR has_field(\"axgate_user\")) AND NOT starts_with(to_string($message.axgate_action), \"execute:\") AND regex(\"\\\\bfail(?:ure)?\\\\b\", to_string($message.axgate_action)).matches == true\nthen\n  set_field(\"axgate_auth_outcome\", \"failure\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f80ee11a-d9d0-579b-811f-55945acb0385",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_auth_success"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_auth_success"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_auth_success\"\nwhen\n  has_field(\"axgate_action\") AND (has_field(\"axgate_username\") OR has_field(\"axgate_user\")) AND NOT starts_with(to_string($message.axgate_action), \"execute:\") AND regex(\"\\\\bsuccess\\\\b\", to_string($message.axgate_action)).matches == true\nthen\n  set_field(\"axgate_auth_outcome\", \"success\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ebaf504c-0d20-5232-b70e-07ddfd05aa08",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_client_metadata"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_client_metadata"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_client_metadata\"\nwhen\n  has_field(\"axgate_username\") AND has_field(\"axgate_action\") AND regex(\"\\\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\\\)\", to_string($message.axgate_action)).matches == true\nthen\n  let r = regex(\"\\\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\\\)\", to_string($message.axgate_action), [\"os\", \"mac\", \"device_id\"]);\n  set_field(\"axgate_client_os\", to_string(r[\"os\"]));\n  set_field(\"axgate_client_real_mac\", to_string(r[\"mac\"]));\n  set_field(\"axgate_client_device_id\", to_string(r[\"device_id\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a94afa84-90eb-592e-8ba0-72320591aad0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_vpn_peer"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_vpn_peer"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_vpn_peer\"\nwhen\n  has_field(\"axgate_local_addr\") AND has_field(\"axgate_detail\") AND regex(\"(?:^|;\\\\s*)peer=([^;]+);\\\\s*HN=([^;]+)\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"(?:^|;\\\\s*)peer=([^;]+);\\\\s*HN=([^;]+)\", to_string($message.axgate_detail), [\"peer\", \"hn\"]);\n  set_field(\"axgate_vpn_peer\", to_string(r[\"peer\"]));\n  set_field(\"axgate_vpn_hn\", to_string(r[\"hn\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c80b604e-c170-5fe5-9cbc-57629eeba4b7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_geoip_detail"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_geoip_detail"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_geoip_detail\"\nwhen\n  has_field(\"axgate_detail\") AND regex(\"^Geoip\\\\s*:\\\\s*([^/]+)/(.+)$\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"^Geoip\\\\s*:\\\\s*([^/]+)/(.+)$\", to_string($message.axgate_detail), [\"geoip_continent\", \"geoip_country_name\"]);\n  set_field(\"axgate_geoip_continent\", to_string(r[\"geoip_continent\"]));\n  set_field(\"axgate_geoip_country_name\", to_string(r[\"geoip_country_name\"]));\n  set_field(\"axgate_reason_type\", \"geoip_description\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c2d1a97e-a352-5571-a33a-ae1ab4739012",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_session_denied_detail"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_session_denied_detail"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_session_denied_detail\"\nwhen\n  has_field(\"axgate_detail\") AND starts_with(to_string($message.axgate_detail), \"Session denied\")\nthen\n  set_field(\"axgate_reason_type\", \"session_denied\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "58991a1d-3ba9-5a8d-be62-8514d97c77fd",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_3_detail_interfaces"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_3_detail_interfaces"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_3_detail_interfaces\"\nwhen\n  has_field(\"axgate_detail\") AND regex(\"\\\\(in:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]->out:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]\\\\)\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"\\\\(in:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]->out:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]\\\\)\", to_string($message.axgate_detail), [\"ingress_interface\", \"detail_source_zone\", \"egress_interface\", \"detail_destination_zone\"]);\n  set_field(\"axgate_ingress_interface\", to_string(r[\"ingress_interface\"]));\n  set_field(\"axgate_detail_source_zone\", to_string(r[\"detail_source_zone\"]));\n  set_field(\"axgate_egress_interface\", to_string(r[\"egress_interface\"]));\n  set_field(\"axgate_detail_destination_zone\", to_string(r[\"detail_destination_zone\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d6c04d0e-8b82-5889-930c-273b5171b315",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_41_parsed"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_41_parsed"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_41_parsed\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_device\") AND has_field(\"axgate_src\") AND has_field(\"axgate_dst\") AND has_field(\"axgate_action\") AND has_field(\"axgate_oper\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3c470bfc-e71a-51d1-95c8-9e7c5f703c94",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_42_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_42_bytes"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_42_bytes\"\nwhen\n  has_field(\"axgate_sent_bytes\") AND has_field(\"axgate_received_bytes\")\nthen\n  set_field(\"axgate_total_bytes\", to_long($message.axgate_sent_bytes) + to_long($message.axgate_received_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2431fcfa-8888-5bde-a3a7-bc322c89f9cf",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_51_cleanup"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_51_cleanup"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_51_cleanup\"\nwhen\n  has_field(\"axgate_record\")\nthen\n  remove_single_field(\"axgate_record\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "abf16a46-1a77-5ade-ae0f-c068d29d2cd3",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_60_canonical_fields"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_60_canonical_fields"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_60_canonical_fields\"\nwhen\n  has_field(\"axgate_parse_status\")\nthen\n  rename_fields(fields: {axgate_source_ip: \"srcip\", axgate_destination_ip: \"dstip\", axgate_source_port: \"srcport\", axgate_destination_port: \"dstport\", axgate_source_nat_ip: \"srcnatip\", axgate_destination_nat_ip: \"dstnatip\", axgate_source_nat_port: \"srcnatport\", axgate_destination_nat_port: \"dstnatport\", axgate_sent_bytes: \"sentbyte\", axgate_received_bytes: \"rcvdbyte\", axgate_sent_packets: \"sentpkt\", axgate_received_packets: \"rcvdpkt\", axgate_total_bytes: \"totalbyte\", axgate_ip_protocol_number: \"proto\", axgate_transport: \"ipproto\", axgate_sess_id: \"sessionid\", axgate_p_sess_id: \"parent_sessionid\", axgate_rule_id: \"policyid\", axgate_rule_priority: \"policypriority\", axgate_rule_ver: \"policyver\", axgate_security_level: \"securitylevel\", axgate_nat_type: \"nattype\", axgate_vd_id: \"vdid\", axgate_session_start: \"starttime\", axgate_session_end: \"endtime\", axgate_event_time: \"eventtime\", axgate_f_zone: \"srczone\", axgate_t_zone: \"dstzone\", axgate_ingress_interface: \"srcintf\", axgate_egress_interface: \"dstintf\", axgate_detail_source_zone: \"detail_srczone\", axgate_detail_destination_zone: \"detail_dstzone\", axgate_vendor: \"vendor\", axgate_device: \"devname\", axgate_program: \"app\", axgate_log_type: \"logtype\", axgate_detail: \"msg\", axgate_action: \"action\", axgate_event_action: \"eventaction\", axgate_event_family: \"eventfamily\", axgate_auth_outcome: \"authresult\", axgate_uid: \"userid\", axgate_username: \"user\", axgate_user: \"adminuser\", axgate_realname: \"realname\", axgate_group: \"usergroup\", axgate_client_ip: \"clientip\", axgate_client_os: \"clientos\", axgate_client_real_mac: \"clientmac\", axgate_client_device_id: \"clientdeviceid\", axgate_connect_reason: \"connectreason\", axgate_type: \"logchannel\", axgate_sev: \"severity\", axgate_mac: \"usermac\", axgate_expire: \"expire\", axgate_country: \"country\", axgate_ver: \"logver\", axgate_oper: \"sessionop\", axgate_tunnel_local_ip: \"localip\", axgate_tunnel_remote_ip: \"remoteip\", axgate_vpn_peer: \"peerip\", axgate_vpn_hn: \"peeruser\", axgate_prof_id: \"profileid\", axgate_geoip_continent: \"geoipcontinent\", axgate_geoip_country_name: \"geoipcountry\", axgate_reason_type: \"reason\", axgate_snat_id: \"snatid\", axgate_dnat_id: \"dnatid\", axgate_ipsec_id: \"ipsecid\", axgate_ips_id: \"ipsid\", axgate_addos_id: \"ddosid\", axgate_l7_id: \"l7id\", axgate_ts_id: \"tsid\", axgate_svc_id: \"svcid\", axgate_av_id: \"avid\", axgate_as_id: \"asid\"});\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "22d74b8c-7213-57f3-ac24-9c9972713b6a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_70_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_70_continue"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_70_continue\"\nwhen\n  has_field(\"axgate_parse_status\")\nthen\n  set_field(\"axgate_parser_version\", \"1.4\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "acf72b63-d8fd-58eb-b408-05e244f6e1f6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_src"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_src\"\nwhen\n  has_field(\"srcip\")\nthen\n  remove_single_field(\"axgate_src\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "96b6d0da-d174-51e9-bcea-86e2f1ac05c8",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_dst"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_dst\"\nwhen\n  has_field(\"dstip\")\nthen\n  remove_single_field(\"axgate_dst\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8224a0f7-edf4-59af-ba4e-f255bfb0bece",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_nat_src"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_nat_src\"\nwhen\n  has_field(\"srcnatip\")\nthen\n  remove_single_field(\"axgate_nat_src\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "6c7e49a8-04e7-5bf8-b2fc-2c72f77d040a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_nat_dst"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_nat_dst\"\nwhen\n  has_field(\"dstnatip\")\nthen\n  remove_single_field(\"axgate_nat_dst\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "561fd7eb-87c5-58cd-a6cc-230c8a463359",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_sport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_sport\"\nwhen\n  has_field(\"srcport\")\nthen\n  remove_single_field(\"axgate_sport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "5565f562-24d5-55f8-8d8e-1b78a350d9ee",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_dport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_dport\"\nwhen\n  has_field(\"dstport\")\nthen\n  remove_single_field(\"axgate_dport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4c2a184d-eb93-578a-bba6-584bde53ab21",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_nat_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_nat_sport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_nat_sport\"\nwhen\n  has_field(\"srcnatport\")\nthen\n  remove_single_field(\"axgate_nat_sport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b9ea9720-986f-5be8-aa50-39f982838cf3",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_nat_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_nat_dport"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_nat_dport\"\nwhen\n  has_field(\"dstnatport\")\nthen\n  remove_single_field(\"axgate_nat_dport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f40a5e0b-46c0-542c-af5a-8b94d85c9f88",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_s_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_s_bytes"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_s_bytes\"\nwhen\n  has_field(\"sentbyte\")\nthen\n  remove_single_field(\"axgate_s_bytes\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8c1d0946-146d-5523-a254-9dd52a03da2e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_r_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_r_bytes"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_r_bytes\"\nwhen\n  has_field(\"rcvdbyte\")\nthen\n  remove_single_field(\"axgate_r_bytes\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e91a3c13-c9c2-5195-bce4-c4cc16da556e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_s_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_s_pkts"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_s_pkts\"\nwhen\n  has_field(\"sentpkt\")\nthen\n  remove_single_field(\"axgate_s_pkts\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bbde5bc3-21e5-5e5a-8afa-58ff865a32d1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_r_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_r_pkts"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_r_pkts\"\nwhen\n  has_field(\"rcvdpkt\")\nthen\n  remove_single_field(\"axgate_r_pkts\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "22dbdce2-7e9e-59df-b53c-a32218dd5e17",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_proto"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_proto"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_proto\"\nwhen\n  has_field(\"proto\")\nthen\n  remove_single_field(\"axgate_proto\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f1685f04-dc95-5857-9aaf-da8b82719d64",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_rule_pri"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_rule_pri"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_rule_pri\"\nwhen\n  has_field(\"policypriority\")\nthen\n  remove_single_field(\"axgate_rule_pri\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "905cb29f-7085-5403-981d-f9938de143a6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_security_lvl"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_security_lvl"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_security_lvl\"\nwhen\n  has_field(\"securitylevel\")\nthen\n  remove_single_field(\"axgate_security_lvl\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "65b53f82-dd16-5f2b-b5f0-640efbdee829",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_stime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_stime"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_stime\"\nwhen\n  has_field(\"starttime\")\nthen\n  remove_single_field(\"axgate_stime\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a3bff039-10c9-55f7-b214-1a1161c91a1b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_etime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_etime"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_etime\"\nwhen\n  has_field(\"endtime\")\nthen\n  remove_single_field(\"axgate_etime\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fd0f4101-69fe-5540-a2ef-b11e7b9c6d11",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_time"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_time"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_time\"\nwhen\n  has_field(\"eventtime\")\nthen\n  remove_single_field(\"axgate_time\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e6c28e6f-df47-5690-8efe-a09400c5bd76",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_host"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_host"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_host\"\nwhen\n  has_field(\"clientip\")\nthen\n  remove_single_field(\"axgate_host\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4551e07d-eb89-5c34-a1f4-043311a1a07b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_local_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_local_addr"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_local_addr\"\nwhen\n  has_field(\"localip\")\nthen\n  remove_single_field(\"axgate_local_addr\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "100b05e8-3d8f-5a1c-a786-7f4e811ab278",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_remote_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_remote_addr"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_remote_addr\"\nwhen\n  has_field(\"remoteip\")\nthen\n  remove_single_field(\"axgate_remote_addr\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ade2c6bd-f142-5dfe-985d-0a66f89fe588",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_msg"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_msg\"\nwhen\n  has_field(\"msg\")\nthen\n  remove_single_field(\"axgate_msg\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "61ad6cfa-7296-578c-b3e5-a527a2cdbcd7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_detail_srczone"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_detail_srczone"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_detail_srczone\"\nwhen\n  has_field(\"srczone\") AND has_field(\"detail_srczone\") AND to_string($message.srczone) == to_string($message.detail_srczone)\nthen\n  remove_single_field(\"detail_srczone\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "84e73c71-e8be-55b9-9d99-41ba5892f2c9",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_duplicate_detail_dstzone"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_duplicate_detail_dstzone"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_duplicate_detail_dstzone\"\nwhen\n  has_field(\"dstzone\") AND has_field(\"detail_dstzone\") AND to_string($message.dstzone) == to_string($message.detail_dstzone)\nthen\n  remove_single_field(\"detail_dstzone\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f99abec0-70b8-5f1e-ac1a-e75961e8e63c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_7_action_text"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_7_action_text"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_7_action_text\"\nwhen\n  has_field(\"axgate_detail_kind\") AND to_string($message.axgate_detail_kind) == \"action\" AND to_string($message.action) == to_string($message.msg)\nthen\n  remove_single_field(\"action\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fdca661c-a5c2-5036-b7a2-ae042e555b9c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r5_80_remove_duplicates"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser: axgate_r5_80_remove_duplicates"
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r5_80_remove_duplicates\"\nwhen\n  has_field(\"axgate_parse_status\") AND to_string($message.axgate_parse_status) == \"parsed\"\nthen\n  remove_multiple_fields(names: [\"axgate_detail_kind\", \"axgate_policy_action\"]);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline",
+        "version": "1"
+      },
+      "id": "7b71d309-a92f-562f-bf2e-807ec2e9f669",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser r5"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "AXGATE traffic, user authentication, VPN, audit, DHCP and IMI parsing. Connect only to the dedicated AXGATE stream."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "pipeline \"AXGATE syslog parser r5\"\nstage 0 match either\n  rule \"axgate_r5_00_initialize\";\nstage 1 match either\n  rule \"axgate_r5_10_continue\";\n  rule \"axgate_r5_11_find_record\";\n  rule \"axgate_r5_12_program_message\";\n  rule \"axgate_r5_13_program_full_message\";\nstage 2 match either\n  rule \"axgate_r5_20_continue\";\n  rule \"axgate_r5_24_program_metadata\";\n  rule \"axgate_r5_21_extract_message\";\n  rule \"axgate_r5_22_extract_action\";\n  rule \"axgate_r5_23_extract_msg\";\nstage 3 match either\n  rule \"axgate_r5_30_continue\";\n  rule \"axgate_r5_3_num_sport\";\n  rule \"axgate_r5_3_num_dport\";\n  rule \"axgate_r5_3_num_nat_sport\";\n  rule \"axgate_r5_3_num_nat_dport\";\n  rule \"axgate_r5_3_num_s_pkts\";\n  rule \"axgate_r5_3_num_r_pkts\";\n  rule \"axgate_r5_3_num_s_bytes\";\n  rule \"axgate_r5_3_num_r_bytes\";\n  rule \"axgate_r5_3_num_proto\";\n  rule \"axgate_r5_3_num_rule_pri\";\n  rule \"axgate_r5_3_num_security_lvl\";\n  rule \"axgate_r5_3_ip_src\";\n  rule \"axgate_r5_3_ip_dst\";\n  rule \"axgate_r5_3_ip_nat_src\";\n  rule \"axgate_r5_3_ip_nat_dst\";\n  rule \"axgate_r5_3_ip_host\";\n  rule \"axgate_r5_3_ip_local_addr\";\n  rule \"axgate_r5_3_ip_remote_addr\";\n  rule \"axgate_r5_3_zero_nat_src\";\n  rule \"axgate_r5_3_zero_nat_dst\";\n  rule \"axgate_r5_3_time_stime\";\n  rule \"axgate_r5_3_time_etime\";\n  rule \"axgate_r5_3_time_time\";\n  rule \"axgate_r5_3_protocol_1\";\n  rule \"axgate_r5_3_protocol_2\";\n  rule \"axgate_r5_3_protocol_6\";\n  rule \"axgate_r5_3_protocol_17\";\n  rule \"axgate_r5_3_protocol_47\";\n  rule \"axgate_r5_3_protocol_50\";\n  rule \"axgate_r5_3_protocol_51\";\n  rule \"axgate_r5_3_protocol_58\";\n  rule \"axgate_r5_3_action_pass\";\n  rule \"axgate_r5_3_action_drop\";\n  rule \"axgate_r5_3_type_open\";\n  rule \"axgate_r5_3_type_close\";\n  rule \"axgate_r5_3_type_drop\";\n  rule \"axgate_r5_3_type_user_auth\";\n  rule \"axgate_r5_3_type_admin_audit\";\n  rule \"axgate_r5_3_type_vpn_tunnel\";\n  rule \"axgate_r5_3_type_dhcp\";\n  rule \"axgate_r5_3_type_imi\";\n  rule \"axgate_r5_3_type_system_unknown\";\n  rule \"axgate_r5_3_event_login\";\n  rule \"axgate_r5_3_event_logout\";\n  rule \"axgate_r5_3_event_authentication\";\n  rule \"axgate_r5_3_event_update\";\n  rule \"axgate_r5_3_event_execute\";\n  rule \"axgate_r5_3_event_change_otp_key\";\n  rule \"axgate_r5_3_event_change_password\";\n  rule \"axgate_r5_3_event_family\";\n  rule \"axgate_r5_3_auth_failure\";\n  rule \"axgate_r5_3_auth_success\";\n  rule \"axgate_r5_3_client_metadata\";\n  rule \"axgate_r5_3_vpn_peer\";\n  rule \"axgate_r5_3_geoip_detail\";\n  rule \"axgate_r5_3_session_denied_detail\";\n  rule \"axgate_r5_3_detail_interfaces\";\nstage 4 match either\n  rule \"axgate_r5_40_continue\";\n  rule \"axgate_r5_4_parsed_user_auth\";\n  rule \"axgate_r5_4_parsed_admin_audit\";\n  rule \"axgate_r5_4_parsed_vpn_tunnel\";\n  rule \"axgate_r5_4_parsed_msg\";\n  rule \"axgate_r5_41_parsed\";\n  rule \"axgate_r5_42_bytes\";\nstage 5 match either\n  rule \"axgate_r5_50_continue\";\n  rule \"axgate_r5_51_cleanup\";\nstage 6 match either\n  rule \"axgate_r5_60_canonical_fields\";\nstage 7 match either\n  rule \"axgate_r5_70_continue\";\n  rule \"axgate_r5_7_duplicate_src\";\n  rule \"axgate_r5_7_duplicate_dst\";\n  rule \"axgate_r5_7_duplicate_nat_src\";\n  rule \"axgate_r5_7_duplicate_nat_dst\";\n  rule \"axgate_r5_7_duplicate_sport\";\n  rule \"axgate_r5_7_duplicate_dport\";\n  rule \"axgate_r5_7_duplicate_nat_sport\";\n  rule \"axgate_r5_7_duplicate_nat_dport\";\n  rule \"axgate_r5_7_duplicate_s_bytes\";\n  rule \"axgate_r5_7_duplicate_r_bytes\";\n  rule \"axgate_r5_7_duplicate_s_pkts\";\n  rule \"axgate_r5_7_duplicate_r_pkts\";\n  rule \"axgate_r5_7_duplicate_proto\";\n  rule \"axgate_r5_7_duplicate_rule_pri\";\n  rule \"axgate_r5_7_duplicate_security_lvl\";\n  rule \"axgate_r5_7_duplicate_stime\";\n  rule \"axgate_r5_7_duplicate_etime\";\n  rule \"axgate_r5_7_duplicate_time\";\n  rule \"axgate_r5_7_duplicate_host\";\n  rule \"axgate_r5_7_duplicate_local_addr\";\n  rule \"axgate_r5_7_duplicate_remote_addr\";\n  rule \"axgate_r5_7_duplicate_msg\";\n  rule \"axgate_r5_7_duplicate_detail_srczone\";\n  rule \"axgate_r5_7_duplicate_detail_dstzone\";\n  rule \"axgate_r5_7_action_text\";\nstage 8 match either\n  rule \"axgate_r5_80_remove_duplicates\";\nend\n"
+        },
+        "connected_streams": []
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    }
+  ]
+}

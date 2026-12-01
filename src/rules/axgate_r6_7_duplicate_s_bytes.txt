@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_s_bytes"
+when
+  has_field("sentbyte")
+then
+  remove_single_field("axgate_s_bytes");
+end

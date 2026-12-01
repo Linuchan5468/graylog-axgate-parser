@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_remote_addr"
+when
+  has_field("remoteip")
+then
+  remove_single_field("axgate_remote_addr");
+end

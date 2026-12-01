@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_nat_dst"
+when
+  has_field("dstnatip")
+then
+  remove_single_field("axgate_nat_dst");
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_3_auth_failure"
+when
+  has_field("axgate_action") AND (has_field("axgate_username") OR has_field("axgate_user")) AND NOT starts_with(to_string($message.axgate_action), "execute:") AND regex("\\bfail(?:ure)?\\b", to_string($message.axgate_action)).matches == true
+then
+  set_field("axgate_auth_outcome", "failure");
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_r_bytes"
+when
+  has_field("rcvdbyte")
+then
+  remove_single_field("axgate_r_bytes");
+end

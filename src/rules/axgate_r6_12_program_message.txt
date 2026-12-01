@@ -1,0 +1,7 @@
+rule "axgate_r6_12_program_message"
+when
+  has_field("axgate_vendor") AND regex("(?:^|\\s)(kernel|audit|dhcpd|IMI)(?:\\[[0-9]+\\])?:\\s*ver:", to_string($message.message)).matches == true
+then
+  let r = regex("(?:^|\\s)(kernel|audit|dhcpd|IMI)(?:\\[[0-9]+\\])?:\\s*ver:", to_string($message.message), ["program"]);
+  set_field("axgate_program", to_string(r["program"]));
+end

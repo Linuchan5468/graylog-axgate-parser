@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_rule_pri"
+when
+  has_field("policypriority")
+then
+  remove_single_field("axgate_rule_pri");
+end

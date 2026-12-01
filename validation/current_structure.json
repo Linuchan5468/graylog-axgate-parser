@@ -1,0 +1,9 @@
+{
+  "solution": "axgate",
+  "revision": 6,
+  "rules": 105,
+  "pipelines": 1,
+  "structural_checks": "passed",
+  "sha256": "779a9d4c242da90bd05b557da899305aa7531be546811d90ebe859c476ca19d7",
+  "server_runtime_tested": false
+}

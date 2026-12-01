@@ -1,0 +1,6 @@
+rule "axgate_r6_3_ip_local_addr"
+when
+  has_field("axgate_local_addr") AND to_string($message.axgate_local_addr) != "0.0.0.0" AND is_ip(to_ip($message.axgate_local_addr))
+then
+  set_field("axgate_tunnel_local_ip", to_string(to_ip($message.axgate_local_addr)));
+end

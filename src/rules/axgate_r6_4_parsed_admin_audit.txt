@@ -1,0 +1,6 @@
+rule "axgate_r6_4_parsed_admin_audit"
+when
+  has_field("axgate_ver") AND has_field("axgate_time") AND has_field("axgate_sev") AND has_field("axgate_type") AND has_field("axgate_user") AND has_field("axgate_vd_id") AND has_field("axgate_host") AND has_field("axgate_action")
+then
+  set_field("axgate_parse_status", "parsed");
+end

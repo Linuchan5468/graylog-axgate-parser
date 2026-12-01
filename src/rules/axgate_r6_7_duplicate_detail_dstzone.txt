@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_detail_dstzone"
+when
+  has_field("dstzone") AND has_field("detail_dstzone") AND to_string($message.dstzone) == to_string($message.detail_dstzone)
+then
+  remove_single_field("detail_dstzone");
+end

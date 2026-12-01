@@ -1,0 +1,7 @@
+rule "axgate_r6_3_event_family"
+when
+  has_field("axgate_action") AND regex("^([^:]+)(?::|$)", to_string($message.axgate_action)).matches == true
+then
+  let r = regex("^([^:]+)(?::|$)", to_string($message.axgate_action), ["family"]);
+  set_field("axgate_event_family", regex_replace("^\\s+|\\s+$", to_string(r["family"]), ""));
+end

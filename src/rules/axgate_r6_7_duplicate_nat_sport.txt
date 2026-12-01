@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_nat_sport"
+when
+  has_field("srcnatport")
+then
+  remove_single_field("axgate_nat_sport");
+end

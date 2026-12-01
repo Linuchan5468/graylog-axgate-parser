@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_time"
+when
+  has_field("eventtime")
+then
+  remove_single_field("axgate_time");
+end

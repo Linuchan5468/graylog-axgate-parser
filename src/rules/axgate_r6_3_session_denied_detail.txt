@@ -1,0 +1,6 @@
+rule "axgate_r6_3_session_denied_detail"
+when
+  has_field("axgate_detail") AND starts_with(to_string($message.axgate_detail), "Session denied")
+then
+  set_field("axgate_reason_type", "session_denied");
+end

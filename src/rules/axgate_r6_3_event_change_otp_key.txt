@@ -1,0 +1,6 @@
+rule "axgate_r6_3_event_change_otp_key"
+when
+  has_field("axgate_action") AND starts_with(to_string($message.axgate_action), "change otp key:")
+then
+  set_field("axgate_event_action", "change_otp_key");
+end

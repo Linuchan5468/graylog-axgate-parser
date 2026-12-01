@@ -1,0 +1,6 @@
+rule "axgate_r6_70_continue"
+when
+  has_field("axgate_parse_status")
+then
+  set_field("axgate_parser_version", "1.4");
+end

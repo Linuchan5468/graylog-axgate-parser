@@ -1,0 +1,58 @@
+original_key,group,raw_graylog_field,raw_type,normalized_field,normalized_type,description
+ver,시간/버전,axgate_ver,string,,,장비 로그 포맷 버전. syslog RFC 버전과 구분
+action,세션/트래픽,axgate_action,string,,,장비 정책 동작. pass/drop 실측 값 기준 정규화
+vd_id,정책/zone,axgate_vd_id,string,,,가상 도메인 ID로 추정
+stime,시간/버전,axgate_stime,string,axgate_session_start,DateTime,세션 시작/기록 시각 문자열. Asia/Seoul 가정으로 별도 DateTime 생성
+etime,시간/버전,axgate_etime,string,axgate_session_end,DateTime,세션 종료 시각. - - 는 없음
+proto,세션/트래픽,axgate_proto,string,axgate_ip_protocol_number,long,"IP 프로토콜 번호. 6 TCP, 17 UDP 등"
+message,설명/기타,axgate_detail,string,,,장비 설명 자유문. Graylog message와 충돌하지 않게 axgate_detail로 보관
+device,사용자/장비,axgate_device,string,,,장비 이름
+src,주소/NAT,axgate_src,string,axgate_source_ip,IP object (index mapping 확인),변환 전 출발지 주소
+nat_src,주소/NAT,axgate_nat_src,string,axgate_source_nat_ip,IP object (index mapping 확인),NAT 출발지 주소. 0.0.0.0 은 미사용 값으로 취급
+dst,주소/NAT,axgate_dst,string,axgate_destination_ip,IP object (index mapping 확인),변환 전 목적지 주소
+nat_dst,주소/NAT,axgate_nat_dst,string,axgate_destination_nat_ip,IP object (index mapping 확인),NAT 목적지 주소. 0.0.0.0 은 미사용 값으로 취급
+sport,주소/NAT,axgate_sport,string,axgate_source_port,long,출발지 포트
+nat_sport,주소/NAT,axgate_nat_sport,string,axgate_source_nat_port,long,NAT 출발지 포트
+dport,주소/NAT,axgate_dport,string,axgate_destination_port,long,목적지 포트
+nat_dport,주소/NAT,axgate_nat_dport,string,axgate_destination_nat_port,long,NAT 목적지 포트
+s_pkts,세션/트래픽,axgate_s_pkts,string,axgate_sent_packets,long,정방향 패킷 수로 추정
+s_bytes,세션/트래픽,axgate_s_bytes,string,axgate_sent_bytes,long,정방향 바이트 수로 추정
+r_pkts,세션/트래픽,axgate_r_pkts,string,axgate_received_packets,long,역방향 패킷 수로 추정
+r_bytes,세션/트래픽,axgate_r_bytes,string,axgate_received_bytes,long,역방향 바이트 수로 추정
+oper,세션/트래픽,axgate_oper,string,,,세션 동작. open/close/- 등
+country,사용자/장비,axgate_country,string,,,장비 국가 필드. 원문 유지. 자유문의 Geoip 설명과 별개
+sess_id,세션/트래픽,axgate_sess_id,string,,,"세션 식별자. 장비별 범위 고려, 문자열 유지"
+p_sess_id,세션/트래픽,axgate_p_sess_id,string,,,부모 세션 식별자로 추정
+nat_type,주소/NAT,axgate_nat_type,string,,,NAT 종류의 장비 코드. p/p-s 등의 상세 의미는 제조사 확인 필요
+snat_id,주소/NAT,axgate_snat_id,string,,,SNAT 참조 ID로 추정
+dnat_id,주소/NAT,axgate_dnat_id,string,,,DNAT 참조 ID로 추정
+ipsec_id,보안 기능 참조,axgate_ipsec_id,string,,,IPsec 참조 ID로 추정
+ips_id,보안 기능 참조,axgate_ips_id,string,,,IPS 참조 ID로 추정
+addos_id,보안 기능 참조,axgate_addos_id,string,,,Anti-DDoS 참조 ID로 추정
+l7_id,보안 기능 참조,axgate_l7_id,string,,,L7 참조 ID로 추정
+ts_id,보안 기능 참조,axgate_ts_id,string,,,장비 참조 ID. 정확한 의미는 제조사 확인 필요
+svc_id,보안 기능 참조,axgate_svc_id,string,,,서비스 참조 ID로 추정
+av_id,보안 기능 참조,axgate_av_id,string,,,Anti-Virus 참조 ID로 추정
+as_id,보안 기능 참조,axgate_as_id,string,,,Anti-Spam 참조 ID로 추정
+uid,사용자/장비,axgate_uid,string,,,"사용자 식별자로 추정. - 가능, 문자열 유지; OS UID라고 단정하지 않음"
+rule_ver,정책/zone,axgate_rule_ver,string,,,정책 버전으로 추정
+f_zone,정책/zone,axgate_f_zone,string,,,출발 zone
+t_zone,정책/zone,axgate_t_zone,string,,,목적 zone
+rule_pri,정책/zone,axgate_rule_pri,string,axgate_rule_priority,long,정책 우선순위로 추정
+rule_id,정책/zone,axgate_rule_id,string,,,정책 ID
+security_lvl,정책/zone,axgate_security_lvl,string,axgate_security_level,long,장비 보안 등급. syslog severity와 구분
+time,시간/버전,axgate_time,string,axgate_event_time,DateTime,인증/감사 이벤트 시각. axgate_event_time으로 별도 DateTime 생성
+type,관리 감사,axgate_type,string,,,"인증 접속 유형 또는 관리자 채널. web, https(web), ssh 등 원문 유지"
+host,주소/NAT,axgate_host,string,axgate_client_ip,IP object (index mapping 확인),인증/관리 접속 클라이언트 주소. axgate_client_ip로 정규화
+username,사용자 인증,axgate_username,string,,,사용자 인증 계정. 문자열 식별자
+realname,사용자 인증,axgate_realname,string,,,사용자 이름 원문. - 가능
+mac,사용자 인증,axgate_mac,string,,,장비 기록 MAC. 0000.0000.0000 미상 값 가능
+expire,사용자 인증,axgate_expire,string,,,만료 관련 HH:mm:ss 값. 날짜나 초 단위라고 단정하지 않음
+group,사용자 인증,axgate_group,string,,,사용자 그룹
+connect-reason,사용자 인증,axgate_connect_reason,string,,,인증 연결 사유. axgate_connect_reason으로 키 정규화
+local_addr,VPN 연결,axgate_local_addr,string,axgate_tunnel_local_ip,IP object (index mapping 확인),VPN 로컬 주소
+remote_addr,VPN 연결,axgate_remote_addr,string,axgate_tunnel_remote_ip,IP object (index mapping 확인),VPN 상대측 터널 주소
+prof_id,VPN 연결,axgate_prof_id,string,,,VPN 프로파일 ID로 추정
+sev,관리 감사,axgate_sev,string,,,장비 감사 심각도 코드. INF 등. syslog PRI severity와 별도
+user,관리 감사,axgate_user,string,,,관리자 계정
+msg,설명/기타,axgate_msg,string,,,DHCP/IMI 자유문. axgate_msg와 axgate_detail에 보관

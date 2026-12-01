@@ -1,0 +1,9 @@
+rule "axgate_r6_3_geoip_detail"
+when
+  has_field("axgate_detail") AND regex("^Geoip\\s*:\\s*([^/]+)/(.+)$", to_string($message.axgate_detail)).matches == true
+then
+  let r = regex("^Geoip\\s*:\\s*([^/]+)/(.+)$", to_string($message.axgate_detail), ["geoip_continent", "geoip_country_name"]);
+  set_field("axgate_geoip_continent", to_string(r["geoip_continent"]));
+  set_field("axgate_geoip_country_name", to_string(r["geoip_country_name"]));
+  set_field("axgate_reason_type", "geoip_description");
+end

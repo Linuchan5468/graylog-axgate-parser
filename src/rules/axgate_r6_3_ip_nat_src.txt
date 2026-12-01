@@ -1,0 +1,6 @@
+rule "axgate_r6_3_ip_nat_src"
+when
+  has_field("axgate_nat_src") AND to_string($message.axgate_nat_src) != "0.0.0.0" AND is_ip(to_ip($message.axgate_nat_src))
+then
+  set_field("axgate_source_nat_ip", to_string(to_ip($message.axgate_nat_src)));
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_7_action_text"
+when
+  has_field("axgate_detail_kind") AND to_string($message.axgate_detail_kind) == "action" AND to_string($message.action) == to_string($message.msg)
+then
+  remove_single_field("action");
+end

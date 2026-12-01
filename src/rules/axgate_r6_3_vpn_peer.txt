@@ -1,0 +1,8 @@
+rule "axgate_r6_3_vpn_peer"
+when
+  has_field("axgate_local_addr") AND has_field("axgate_detail") AND regex("(?:^|;\\s*)peer=([^;]+);\\s*HN=([^;]+)", to_string($message.axgate_detail)).matches == true
+then
+  let r = regex("(?:^|;\\s*)peer=([^;]+);\\s*HN=([^;]+)", to_string($message.axgate_detail), ["peer", "hn"]);
+  set_field("axgate_vpn_peer", to_string(r["peer"]));
+  set_field("axgate_vpn_hn", to_string(r["hn"]));
+end

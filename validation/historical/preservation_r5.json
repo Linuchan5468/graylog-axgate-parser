@@ -1,0 +1,14 @@
+{
+  "preserved": [
+    "NAT addresses including 0.0.0.0",
+    "NAT ports including 0",
+    "all IDs including 0",
+    "MAC and expiry",
+    "country and format version",
+    "original zones and differing detail zones",
+    "unknown future fields",
+    "string user identifiers"
+  ],
+  "status": "passed",
+  "scope": "Local field model and original CSV. Not Graylog server execution."
+}

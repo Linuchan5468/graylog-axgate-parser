@@ -1,0 +1,6 @@
+rule "axgate_r6_3_protocol_2"
+when
+  has_field("axgate_proto") AND to_string($message.axgate_proto) == "2"
+then
+  set_field("axgate_transport", "igmp");
+end

@@ -1,0 +1,56 @@
+{
+  "packs": [
+    {
+      "pack": "axgate",
+      "source_pack_id": "fafdc438-9dc9-52f0-85f9-688d846bb7ea",
+      "source_revision": 5,
+      "new_pack_id": "fafdc438-9dc9-52f0-85f9-688d846bb7ea",
+      "new_revision": 6,
+      "changed_ip_rules": [
+        {
+          "rule": "axgate_r5_3_ip_src",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_dst",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_nat_src",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_nat_dst",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_host",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_local_addr",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_ip_remote_addr",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_zero_nat_src",
+          "assignments": 1
+        },
+        {
+          "rule": "axgate_r5_3_zero_nat_dst",
+          "assignments": 1
+        }
+      ],
+      "rules": 105,
+      "structural_checks": "passed",
+      "sha256": "779a9d4c242da90bd05b557da899305aa7531be546811d90ebe859c476ca19d7"
+    }
+  ],
+  "limitations": [
+    "No Graylog server import, function registry, runtime, or indexing execution performed.",
+    "Parser version fields intentionally retained; identify fix using new pipeline names."
+  ]
+}

@@ -1,0 +1,6 @@
+rule "axgate_r6_41_parsed"
+when
+  has_field("axgate_ver") AND has_field("axgate_stime") AND has_field("axgate_device") AND has_field("axgate_src") AND has_field("axgate_dst") AND has_field("axgate_action") AND has_field("axgate_oper") AND has_field("axgate_detail")
+then
+  set_field("axgate_parse_status", "parsed");
+end

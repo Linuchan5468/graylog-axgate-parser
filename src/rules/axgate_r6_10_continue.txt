@@ -1,0 +1,6 @@
+rule "axgate_r6_10_continue"
+when
+  has_field("axgate_vendor")
+then
+  set_field("axgate_vendor", "AXGATE");
+end

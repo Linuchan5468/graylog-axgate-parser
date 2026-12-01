@@ -1,0 +1,2982 @@
+{
+  "v": "1",
+  "id": "fafdc438-9dc9-52f0-85f9-688d846bb7ea",
+  "rev": 6,
+  "name": "AXGATE Syslog Parser for Graylog 7.1.9",
+  "summary": "IP output serialized as strings for GeoIP Resolver; original parsing retained.",
+  "description": "Based on supplied axgate pack revision 5. Same pack ID and next revision; revision-specific rule names. Manual stream connection required. Preserve existing index mappings. Local structural verification only; validate on Graylog 7.2.2 before production rollout.",
+  "vendor": "Local AXGATE log analysis",
+  "url": "",
+  "server_version": "7.1.9",
+  "parameters": [],
+  "entities": [
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "7543af58-71dd-5808-b01e-6b49bcdf1142",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_00_initialize"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_00_initialize\"\nwhen\n  has_field(\"message\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\n  set_field(\"axgate_parser_version\", \"1.4\");\n  set_field(\"axgate_parse_status\", \"unrecognized\");\n  set_field(\"axgate_log_type\", \"unknown\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a53be78c-fa69-5b76-bb14-5b26835c9d12",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_10_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_10_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1723b163-fd41-56b0-ae68-7a2663c2c196",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_20_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_20_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a6ce785a-3df7-5cec-a879-05ba78cb10d7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_30_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_30_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "5cd7203d-345c-55b8-b72e-73ff9334d252",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_40_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_40_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "00ec9794-33ee-5743-809a-97cecce26c5b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_50_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_50_continue\"\nwhen\n  has_field(\"axgate_vendor\")\nthen\n  set_field(\"axgate_vendor\", \"AXGATE\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b2c416a1-3b92-5468-8f3d-3a5fe0bc2024",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_11_find_record"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_11_find_record\"\nwhen\n  has_field(\"axgate_vendor\") AND regex(\"(?s)(?:^|\\\\s)(?:[A-Za-z0-9_.-]+(?:\\\\[[0-9]+\\\\])?:\\\\s*)?(ver:[0-9]+,.*)$\", to_string($message.message)).matches == true\nthen\n  let r = regex(\"(?s)(?:^|\\\\s)(?:[A-Za-z0-9_.-]+(?:\\\\[[0-9]+\\\\])?:\\\\s*)?(ver:[0-9]+,.*)$\", to_string($message.message), [\"record\"]);\n  set_field(\"axgate_record\", to_string(r[\"record\"]));\n  set_field(\"axgate_parse_status\", \"partial\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b18dc3a0-a5c9-5140-99bc-9d2d69402839",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_12_program_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_12_program_message\"\nwhen\n  has_field(\"axgate_vendor\") AND regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message)).matches == true\nthen\n  let r = regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message), [\"program\"]);\n  set_field(\"axgate_program\", to_string(r[\"program\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1462630f-0cfa-522a-aaa0-9c0241a5bd87",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_13_program_full_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_13_program_full_message\"\nwhen\n  has_field(\"axgate_vendor\") AND has_field(\"full_message\") AND (regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.message)).matches == false) AND regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.full_message)).matches == true\nthen\n  let r = regex(\"(?:^|\\\\s)(kernel|audit|dhcpd|IMI)(?:\\\\[[0-9]+\\\\])?:\\\\s*ver:\", to_string($message.full_message), [\"program\"]);\n  set_field(\"axgate_program\", to_string(r[\"program\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "67b6cdcb-32d5-5e4d-b72f-834af40c0b48",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_24_program_metadata"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_24_program_metadata\"\nwhen\n  NOT has_field(\"axgate_program\") AND has_field(\"application_name\")\nthen\n  set_field(\"axgate_program\", to_string($message.application_name));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "079aece5-9c1f-5fa7-ba37-a2838596615b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_21_extract_message"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_21_extract_message\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,stime:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),message:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),message:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"message\");\n  set_field(\"axgate_parse_status\", \"partial\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "9915f3b6-de9d-572b-9436-782576898bc5",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_22_extract_action"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_22_extract_action\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,time:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),action:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),action:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"action\");\n  set_field(\"axgate_parse_status\", \"partial\");\n  set_field(\"axgate_action\", to_string(r[\"detail\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "fd8b4703-b6d9-50a4-81ef-194c02bb9fb7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_23_extract_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_23_extract_msg\"\nwhen\n  has_field(\"axgate_record\") AND regex(\"^ver:[0-9]+,msg:\", to_string($message.axgate_record)).matches == true AND regex(\"(?s)^(.*?),msg:(.*)$\", to_string($message.axgate_record)).matches == true\nthen\n  let r = regex(\"(?s)^(.*?),msg:(.*)$\", to_string($message.axgate_record), [\"kv\", \"detail\"]);\n  let safe_kv = regex_replace(\"(^|,)connect-reason:\", to_string(r[\"kv\"]), \"$1connect_reason:\");\n  let fields = key_value(value: safe_kv, delimiters: \",\", kv_delimiters: \":\", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: \"take_first\");\n  set_fields(fields: fields, prefix: \"axgate_\");\n  set_field(\"axgate_detail\", to_string(r[\"detail\"]));\n  set_field(\"axgate_detail_kind\", \"msg\");\n  set_field(\"axgate_parse_status\", \"partial\");\n  set_field(\"axgate_msg\", to_string(r[\"detail\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "45e71d7e-6959-555d-8467-64fe7c46ad01",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_sport\"\nwhen\n  has_field(\"axgate_sport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_sport)).matches == true\nthen\n  set_field(\"axgate_source_port\", to_long($message.axgate_sport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2961037c-0f5b-58eb-8b97-cb49f79cc031",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_dport\"\nwhen\n  has_field(\"axgate_dport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_dport)).matches == true\nthen\n  set_field(\"axgate_destination_port\", to_long($message.axgate_dport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "74ec4b66-ed46-54a6-8bde-3ff25df4bc99",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_nat_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_nat_sport\"\nwhen\n  has_field(\"axgate_nat_sport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_nat_sport)).matches == true\nthen\n  set_field(\"axgate_source_nat_port\", to_long($message.axgate_nat_sport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "752cc9f2-9ceb-54bb-9fd6-a6d2154e5555",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_nat_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_nat_dport\"\nwhen\n  has_field(\"axgate_nat_dport\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_nat_dport)).matches == true\nthen\n  set_field(\"axgate_destination_nat_port\", to_long($message.axgate_nat_dport));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2c473507-b756-5256-aaa0-45db3c420a37",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_s_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_s_pkts\"\nwhen\n  has_field(\"axgate_s_pkts\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_s_pkts)).matches == true\nthen\n  set_field(\"axgate_sent_packets\", to_long($message.axgate_s_pkts));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "de1c0238-b574-5de5-a183-c9f6ee3c92f7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_r_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_r_pkts\"\nwhen\n  has_field(\"axgate_r_pkts\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_r_pkts)).matches == true\nthen\n  set_field(\"axgate_received_packets\", to_long($message.axgate_r_pkts));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "dbea0828-2185-5e2b-b7c6-a15ba0dd870c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_s_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_s_bytes\"\nwhen\n  has_field(\"axgate_s_bytes\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_s_bytes)).matches == true\nthen\n  set_field(\"axgate_sent_bytes\", to_long($message.axgate_s_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "bb6bdcd6-734f-5ed6-ab99-8f3d0e42d534",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_r_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_r_bytes\"\nwhen\n  has_field(\"axgate_r_bytes\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_r_bytes)).matches == true\nthen\n  set_field(\"axgate_received_bytes\", to_long($message.axgate_r_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3e6de644-d85c-523a-91a8-d54cf7227ad1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_proto"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_proto\"\nwhen\n  has_field(\"axgate_proto\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_proto)).matches == true\nthen\n  set_field(\"axgate_ip_protocol_number\", to_long($message.axgate_proto));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1802086b-246d-5248-aedf-36905d4eb036",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_rule_pri"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_rule_pri\"\nwhen\n  has_field(\"axgate_rule_pri\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_rule_pri)).matches == true\nthen\n  set_field(\"axgate_rule_priority\", to_long($message.axgate_rule_pri));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ef8a6b07-823e-582b-9704-f467982f3548",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_num_security_lvl"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_num_security_lvl\"\nwhen\n  has_field(\"axgate_security_lvl\") AND regex(\"^[0-9]{1,18}$\", to_string($message.axgate_security_lvl)).matches == true\nthen\n  set_field(\"axgate_security_level\", to_long($message.axgate_security_lvl));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "819a9ab0-897e-58a6-b0a6-97c16eecd051",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_src\"\nwhen\n  has_field(\"axgate_src\") AND to_string($message.axgate_src) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_src))\nthen\n  set_field(\"axgate_source_ip\", to_string(to_ip($message.axgate_src)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1a194268-6141-5574-85c0-dcd47d4d8341",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_dst\"\nwhen\n  has_field(\"axgate_dst\") AND to_string($message.axgate_dst) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_dst))\nthen\n  set_field(\"axgate_destination_ip\", to_string(to_ip($message.axgate_dst)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e67789f1-8e4c-5b22-965d-a0b9af628129",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_nat_src\"\nwhen\n  has_field(\"axgate_nat_src\") AND to_string($message.axgate_nat_src) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_nat_src))\nthen\n  set_field(\"axgate_source_nat_ip\", to_string(to_ip($message.axgate_nat_src)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "670ee554-2b03-517a-a764-fd1e72095d01",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_nat_dst\"\nwhen\n  has_field(\"axgate_nat_dst\") AND to_string($message.axgate_nat_dst) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_nat_dst))\nthen\n  set_field(\"axgate_destination_nat_ip\", to_string(to_ip($message.axgate_nat_dst)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a9962102-1a58-52c0-8f68-f820f53de1b2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_host"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_host\"\nwhen\n  has_field(\"axgate_host\") AND to_string($message.axgate_host) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_host))\nthen\n  set_field(\"axgate_client_ip\", to_string(to_ip($message.axgate_host)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "0edb87e4-8de8-5644-a085-ce6f28afe7c1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_local_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_local_addr\"\nwhen\n  has_field(\"axgate_local_addr\") AND to_string($message.axgate_local_addr) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_local_addr))\nthen\n  set_field(\"axgate_tunnel_local_ip\", to_string(to_ip($message.axgate_local_addr)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "39a8d3ab-5417-5c57-a6f7-59bba3613c28",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_ip_remote_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_ip_remote_addr\"\nwhen\n  has_field(\"axgate_remote_addr\") AND to_string($message.axgate_remote_addr) != \"0.0.0.0\" AND is_ip(to_ip($message.axgate_remote_addr))\nthen\n  set_field(\"axgate_tunnel_remote_ip\", to_string(to_ip($message.axgate_remote_addr)));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "21b505b2-26c3-5d74-954c-b2d7f56d5d07",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_zero_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_zero_nat_src\"\nwhen\n  has_field(\"axgate_nat_src\") AND to_string($message.axgate_nat_src) == \"0.0.0.0\"\nthen\n  set_field(\"axgate_source_nat_ip\", to_string(to_ip(\"0.0.0.0\")));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "4732be67-037c-5450-a1a6-7fef546db031",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_zero_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_zero_nat_dst\"\nwhen\n  has_field(\"axgate_nat_dst\") AND to_string($message.axgate_nat_dst) == \"0.0.0.0\"\nthen\n  set_field(\"axgate_destination_nat_ip\", to_string(to_ip(\"0.0.0.0\")));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "469afd4f-236f-5bff-8e1c-7dc46c493398",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_time_stime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_time_stime\"\nwhen\n  has_field(\"axgate_stime\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_stime)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_stime), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_session_start\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "36c37071-fab3-5d45-b795-f3f15ed2cb7e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_time_etime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_time_etime\"\nwhen\n  has_field(\"axgate_etime\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_etime)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_etime), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_session_end\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "527a5289-0431-52fd-8363-847e98088f2c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_time_time"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_time_time\"\nwhen\n  has_field(\"axgate_time\") AND regex(\"^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$\", to_string($message.axgate_time)).matches == true\nthen\n  let d = parse_date(value: to_string($message.axgate_time), pattern: \"yyyy-MM-dd HH:mm:ss\", timezone: \"Asia/Seoul\");\n  set_field(\"axgate_event_time\", d);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c230db2b-ce89-5d28-a02d-cf2669230d21",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_1"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_1\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"1\"\nthen\n  set_field(\"axgate_transport\", \"icmp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "05872aad-1582-53c9-b472-a3a16e11e27a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_2"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_2\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"2\"\nthen\n  set_field(\"axgate_transport\", \"igmp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "974ba4a3-d692-54f6-96d6-c004f5ba5e60",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_6"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_6\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"6\"\nthen\n  set_field(\"axgate_transport\", \"tcp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "79afe421-967f-556b-bfb3-70f1d298aa93",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_17"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_17\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"17\"\nthen\n  set_field(\"axgate_transport\", \"udp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8377a2d6-8f6a-591c-8c32-21eefd6f23fd",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_47"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_47\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"47\"\nthen\n  set_field(\"axgate_transport\", \"gre\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ec07b72a-ca47-5955-9b86-bc6f0c788a6a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_50"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_50\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"50\"\nthen\n  set_field(\"axgate_transport\", \"esp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2bb29e10-fde9-55ed-bd5a-cd6e09c5c03e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_51"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_51\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"51\"\nthen\n  set_field(\"axgate_transport\", \"ah\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "70feb4e9-e332-5aca-ac45-54d6eaae96be",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_protocol_58"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_protocol_58\"\nwhen\n  has_field(\"axgate_proto\") AND to_string($message.axgate_proto) == \"58\"\nthen\n  set_field(\"axgate_transport\", \"icmpv6\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c8f47f39-6ed6-5741-ac7e-83888d9b6d79",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_action_pass"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_action_pass\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"pass\"\nthen\n  set_field(\"axgate_policy_action\", \"allow\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "77a4ec9e-5586-5d67-80d3-0060a59c953f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_action_drop"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_action_drop\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"drop\"\nthen\n  set_field(\"axgate_policy_action\", \"deny\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3624970b-9230-59ae-b5be-5e0bccef6a96",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_open"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_open\"\nwhen\n  has_field(\"axgate_oper\") AND to_string($message.axgate_oper) == \"open\"\nthen\n  set_field(\"axgate_log_type\", \"session_open\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c547e474-29f4-5a3c-92a3-78088bd73a5f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_close"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_close\"\nwhen\n  has_field(\"axgate_oper\") AND to_string($message.axgate_oper) == \"close\"\nthen\n  set_field(\"axgate_log_type\", \"session_close\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8a948e1b-7941-5451-9709-5e4a128733b9",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_drop"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_drop\"\nwhen\n  has_field(\"axgate_action\") AND to_string($message.axgate_action) == \"drop\" AND to_string($message.axgate_oper) != \"open\" AND to_string($message.axgate_oper) != \"close\"\nthen\n  set_field(\"axgate_log_type\", \"traffic_deny\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "db06e3e9-ec98-5836-b70b-995dfff0a89c",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_user_auth"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_user_auth\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_type\") AND has_field(\"axgate_username\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_log_type\", \"user_auth\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "511d367c-8175-56c4-8dbe-1e9eb68bdc4d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_4_parsed_user_auth"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_4_parsed_user_auth\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_type\") AND has_field(\"axgate_username\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "035d695f-0ac1-52cf-84c1-09387432e3d1",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_admin_audit"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_admin_audit\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_sev\") AND has_field(\"axgate_type\") AND has_field(\"axgate_user\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_log_type\", \"admin_audit\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1fdd0aab-6602-5b66-a10f-5ceea1008281",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_4_parsed_admin_audit"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_4_parsed_admin_audit\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_time\") AND has_field(\"axgate_sev\") AND has_field(\"axgate_type\") AND has_field(\"axgate_user\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_host\") AND has_field(\"axgate_action\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b793c751-af1b-5ad3-b8e8-b70239690d3b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_vpn_tunnel"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_vpn_tunnel\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_etime\") AND has_field(\"axgate_proto\") AND has_field(\"axgate_local_addr\") AND has_field(\"axgate_remote_addr\") AND has_field(\"axgate_prof_id\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_log_type\", \"vpn_tunnel\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "e6af9aa8-269f-5ed8-9dcf-08758a3785c3",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_4_parsed_vpn_tunnel"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_4_parsed_vpn_tunnel\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_etime\") AND has_field(\"axgate_proto\") AND has_field(\"axgate_local_addr\") AND has_field(\"axgate_remote_addr\") AND has_field(\"axgate_prof_id\") AND has_field(\"axgate_vd_id\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "f66830c9-0352-5422-8e2d-394a0e838e31",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_dhcp"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_dhcp\"\nwhen\n  has_field(\"axgate_msg\") AND has_field(\"axgate_program\") AND to_string($message.axgate_program) == \"dhcpd\"\nthen\n  set_field(\"axgate_log_type\", \"dhcp\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "308f4606-6804-5f9b-93f9-dff6667552c8",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_imi"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_imi\"\nwhen\n  has_field(\"axgate_msg\") AND has_field(\"axgate_program\") AND to_string($message.axgate_program) == \"IMI\"\nthen\n  set_field(\"axgate_log_type\", \"imi\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "005a8fb0-7dd4-5fba-b652-4c1870a6a0cd",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_type_system_unknown"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_type_system_unknown\"\nwhen\n  has_field(\"axgate_msg\") AND to_string($message.axgate_program) != \"dhcpd\" AND to_string($message.axgate_program) != \"IMI\"\nthen\n  set_field(\"axgate_log_type\", \"system_message\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "477279cc-140f-5656-b8a2-80052355a445",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_4_parsed_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_4_parsed_msg\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_msg\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "5503dff4-6384-5973-8267-8074bf84ff50",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_login"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_login\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"login:\")\nthen\n  set_field(\"axgate_event_action\", \"login\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2f256435-c193-5979-9702-0a2028267fd9",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_logout"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_logout\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"logout:\")\nthen\n  set_field(\"axgate_event_action\", \"logout\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "52730065-3b02-5628-a3a0-333db5fb1da8",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_authentication"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_authentication\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"authentication:\")\nthen\n  set_field(\"axgate_event_action\", \"authentication\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3e50fe70-734b-52ab-b511-c43dd655dfca",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_update"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_update\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"update:\")\nthen\n  set_field(\"axgate_event_action\", \"update\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "57f10529-c7e1-556b-8e17-4910dbd81d55",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_execute"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_execute\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"execute:\")\nthen\n  set_field(\"axgate_event_action\", \"execute\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "9be08fc2-373c-523c-84f6-a17948f69010",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_change_otp_key"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_change_otp_key\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"change otp key:\")\nthen\n  set_field(\"axgate_event_action\", \"change_otp_key\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1e30bd29-7436-5c2b-95c4-30a8b0c518e2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_change_password"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_change_password\"\nwhen\n  has_field(\"axgate_action\") AND starts_with(to_string($message.axgate_action), \"change password:\")\nthen\n  set_field(\"axgate_event_action\", \"change_password\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d5d3ce0a-4132-54c8-b7fa-e972f236c3c7",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_event_family"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_event_family\"\nwhen\n  has_field(\"axgate_action\") AND regex(\"^([^:]+)(?::|$)\", to_string($message.axgate_action)).matches == true\nthen\n  let r = regex(\"^([^:]+)(?::|$)\", to_string($message.axgate_action), [\"family\"]);\n  set_field(\"axgate_event_family\", regex_replace(\"^\\\\s+|\\\\s+$\", to_string(r[\"family\"]), \"\"));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c8cf880b-c734-5278-a19a-a30c4ff2a279",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_auth_failure"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_auth_failure\"\nwhen\n  has_field(\"axgate_action\") AND (has_field(\"axgate_username\") OR has_field(\"axgate_user\")) AND NOT starts_with(to_string($message.axgate_action), \"execute:\") AND regex(\"\\\\bfail(?:ure)?\\\\b\", to_string($message.axgate_action)).matches == true\nthen\n  set_field(\"axgate_auth_outcome\", \"failure\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a07031e7-ef11-569a-86ff-49fa57b3ea5d",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_auth_success"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_auth_success\"\nwhen\n  has_field(\"axgate_action\") AND (has_field(\"axgate_username\") OR has_field(\"axgate_user\")) AND NOT starts_with(to_string($message.axgate_action), \"execute:\") AND regex(\"\\\\bsuccess\\\\b\", to_string($message.axgate_action)).matches == true\nthen\n  set_field(\"axgate_auth_outcome\", \"success\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "9b95fb3a-cbbe-571c-ac7d-9769edd1b4d0",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_client_metadata"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_client_metadata\"\nwhen\n  has_field(\"axgate_username\") AND has_field(\"axgate_action\") AND regex(\"\\\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\\\)\", to_string($message.axgate_action)).matches == true\nthen\n  let r = regex(\"\\\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\\\)\", to_string($message.axgate_action), [\"os\", \"mac\", \"device_id\"]);\n  set_field(\"axgate_client_os\", to_string(r[\"os\"]));\n  set_field(\"axgate_client_real_mac\", to_string(r[\"mac\"]));\n  set_field(\"axgate_client_device_id\", to_string(r[\"device_id\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "22db6842-c660-53ca-9323-36a31b95a205",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_vpn_peer"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_vpn_peer\"\nwhen\n  has_field(\"axgate_local_addr\") AND has_field(\"axgate_detail\") AND regex(\"(?:^|;\\\\s*)peer=([^;]+);\\\\s*HN=([^;]+)\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"(?:^|;\\\\s*)peer=([^;]+);\\\\s*HN=([^;]+)\", to_string($message.axgate_detail), [\"peer\", \"hn\"]);\n  set_field(\"axgate_vpn_peer\", to_string(r[\"peer\"]));\n  set_field(\"axgate_vpn_hn\", to_string(r[\"hn\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "532be160-ada7-5717-aa6e-9d8036d9c292",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_geoip_detail"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_geoip_detail\"\nwhen\n  has_field(\"axgate_detail\") AND regex(\"^Geoip\\\\s*:\\\\s*([^/]+)/(.+)$\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"^Geoip\\\\s*:\\\\s*([^/]+)/(.+)$\", to_string($message.axgate_detail), [\"geoip_continent\", \"geoip_country_name\"]);\n  set_field(\"axgate_geoip_continent\", to_string(r[\"geoip_continent\"]));\n  set_field(\"axgate_geoip_country_name\", to_string(r[\"geoip_country_name\"]));\n  set_field(\"axgate_reason_type\", \"geoip_description\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "106695da-9532-55b4-bef1-d57f75c3de3b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_session_denied_detail"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_session_denied_detail\"\nwhen\n  has_field(\"axgate_detail\") AND starts_with(to_string($message.axgate_detail), \"Session denied\")\nthen\n  set_field(\"axgate_reason_type\", \"session_denied\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "39df47eb-0261-5e07-9322-e7224423cccd",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_3_detail_interfaces"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_3_detail_interfaces\"\nwhen\n  has_field(\"axgate_detail\") AND regex(\"\\\\(in:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]->out:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]\\\\)\", to_string($message.axgate_detail)).matches == true\nthen\n  let r = regex(\"\\\\(in:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]->out:([^\\\\[]+)\\\\[([^\\\\]]+)\\\\]\\\\)\", to_string($message.axgate_detail), [\"ingress_interface\", \"detail_source_zone\", \"egress_interface\", \"detail_destination_zone\"]);\n  set_field(\"axgate_ingress_interface\", to_string(r[\"ingress_interface\"]));\n  set_field(\"axgate_detail_source_zone\", to_string(r[\"detail_source_zone\"]));\n  set_field(\"axgate_egress_interface\", to_string(r[\"egress_interface\"]));\n  set_field(\"axgate_detail_destination_zone\", to_string(r[\"detail_destination_zone\"]));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d277696a-314b-53ad-b881-a1559ea46509",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_41_parsed"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_41_parsed\"\nwhen\n  has_field(\"axgate_ver\") AND has_field(\"axgate_stime\") AND has_field(\"axgate_device\") AND has_field(\"axgate_src\") AND has_field(\"axgate_dst\") AND has_field(\"axgate_action\") AND has_field(\"axgate_oper\") AND has_field(\"axgate_detail\")\nthen\n  set_field(\"axgate_parse_status\", \"parsed\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3be7cc10-ef17-5180-89d4-8d3d6b523b04",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_42_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_42_bytes\"\nwhen\n  has_field(\"axgate_sent_bytes\") AND has_field(\"axgate_received_bytes\")\nthen\n  set_field(\"axgate_total_bytes\", to_long($message.axgate_sent_bytes) + to_long($message.axgate_received_bytes));\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "a3e18c0e-9b69-5b6b-8416-0ab62d7c78fb",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_51_cleanup"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_51_cleanup\"\nwhen\n  has_field(\"axgate_record\")\nthen\n  remove_single_field(\"axgate_record\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "7474196b-c14f-54d2-aa52-57acee62af35",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_60_canonical_fields"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_60_canonical_fields\"\nwhen\n  has_field(\"axgate_parse_status\")\nthen\n  rename_fields(fields: {axgate_source_ip: \"srcip\", axgate_destination_ip: \"dstip\", axgate_source_port: \"srcport\", axgate_destination_port: \"dstport\", axgate_source_nat_ip: \"srcnatip\", axgate_destination_nat_ip: \"dstnatip\", axgate_source_nat_port: \"srcnatport\", axgate_destination_nat_port: \"dstnatport\", axgate_sent_bytes: \"sentbyte\", axgate_received_bytes: \"rcvdbyte\", axgate_sent_packets: \"sentpkt\", axgate_received_packets: \"rcvdpkt\", axgate_total_bytes: \"totalbyte\", axgate_ip_protocol_number: \"proto\", axgate_transport: \"ipproto\", axgate_sess_id: \"sessionid\", axgate_p_sess_id: \"parent_sessionid\", axgate_rule_id: \"policyid\", axgate_rule_priority: \"policypriority\", axgate_rule_ver: \"policyver\", axgate_security_level: \"securitylevel\", axgate_nat_type: \"nattype\", axgate_vd_id: \"vdid\", axgate_session_start: \"starttime\", axgate_session_end: \"endtime\", axgate_event_time: \"eventtime\", axgate_f_zone: \"srczone\", axgate_t_zone: \"dstzone\", axgate_ingress_interface: \"srcintf\", axgate_egress_interface: \"dstintf\", axgate_detail_source_zone: \"detail_srczone\", axgate_detail_destination_zone: \"detail_dstzone\", axgate_vendor: \"vendor\", axgate_device: \"devname\", axgate_program: \"app\", axgate_log_type: \"logtype\", axgate_detail: \"msg\", axgate_action: \"action\", axgate_event_action: \"eventaction\", axgate_event_family: \"eventfamily\", axgate_auth_outcome: \"authresult\", axgate_uid: \"userid\", axgate_username: \"user\", axgate_user: \"adminuser\", axgate_realname: \"realname\", axgate_group: \"usergroup\", axgate_client_ip: \"clientip\", axgate_client_os: \"clientos\", axgate_client_real_mac: \"clientmac\", axgate_client_device_id: \"clientdeviceid\", axgate_connect_reason: \"connectreason\", axgate_type: \"logchannel\", axgate_sev: \"severity\", axgate_mac: \"usermac\", axgate_expire: \"expire\", axgate_country: \"country\", axgate_ver: \"logver\", axgate_oper: \"sessionop\", axgate_tunnel_local_ip: \"localip\", axgate_tunnel_remote_ip: \"remoteip\", axgate_vpn_peer: \"peerip\", axgate_vpn_hn: \"peeruser\", axgate_prof_id: \"profileid\", axgate_geoip_continent: \"geoipcontinent\", axgate_geoip_country_name: \"geoipcountry\", axgate_reason_type: \"reason\", axgate_snat_id: \"snatid\", axgate_dnat_id: \"dnatid\", axgate_ipsec_id: \"ipsecid\", axgate_ips_id: \"ipsid\", axgate_addos_id: \"ddosid\", axgate_l7_id: \"l7id\", axgate_ts_id: \"tsid\", axgate_svc_id: \"svcid\", axgate_av_id: \"avid\", axgate_as_id: \"asid\"});\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "da93c5c2-afa1-5036-af01-c022cfa6ffb2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_70_continue"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_70_continue\"\nwhen\n  has_field(\"axgate_parse_status\")\nthen\n  set_field(\"axgate_parser_version\", \"1.4\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b282ecec-1535-552d-97d9-072345de851f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_src\"\nwhen\n  has_field(\"srcip\")\nthen\n  remove_single_field(\"axgate_src\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d63101d3-8908-54ae-8b10-9b97de4d098b",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_dst\"\nwhen\n  has_field(\"dstip\")\nthen\n  remove_single_field(\"axgate_dst\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "75580906-eb80-5637-a9a8-bed1789bd304",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_nat_src"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_nat_src\"\nwhen\n  has_field(\"srcnatip\")\nthen\n  remove_single_field(\"axgate_nat_src\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "90827518-920d-5182-aaca-dc51130ad6a8",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_nat_dst"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_nat_dst\"\nwhen\n  has_field(\"dstnatip\")\nthen\n  remove_single_field(\"axgate_nat_dst\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "18b84283-e4e4-5f0b-b76f-e328352ada52",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_sport\"\nwhen\n  has_field(\"srcport\")\nthen\n  remove_single_field(\"axgate_sport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "48d844ab-4749-5664-81d6-d9d3acc11d01",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_dport\"\nwhen\n  has_field(\"dstport\")\nthen\n  remove_single_field(\"axgate_dport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "8a415172-0c90-5018-80d4-8bee8f8e8128",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_nat_sport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_nat_sport\"\nwhen\n  has_field(\"srcnatport\")\nthen\n  remove_single_field(\"axgate_nat_sport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "71caee72-36f0-5d55-8dc8-f5ba99a8e309",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_nat_dport"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_nat_dport\"\nwhen\n  has_field(\"dstnatport\")\nthen\n  remove_single_field(\"axgate_nat_dport\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "65c17ca1-e386-5556-ae13-3ec5d0317ca5",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_s_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_s_bytes\"\nwhen\n  has_field(\"sentbyte\")\nthen\n  remove_single_field(\"axgate_s_bytes\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "10cb43da-e902-5002-93e5-73207e06b5b5",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_r_bytes"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_r_bytes\"\nwhen\n  has_field(\"rcvdbyte\")\nthen\n  remove_single_field(\"axgate_r_bytes\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "82e404cf-226a-5643-a3de-6cce7e04b4d6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_s_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_s_pkts\"\nwhen\n  has_field(\"sentpkt\")\nthen\n  remove_single_field(\"axgate_s_pkts\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "1df5e992-9743-5e3e-a3d1-1d5cd44c406e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_r_pkts"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_r_pkts\"\nwhen\n  has_field(\"rcvdpkt\")\nthen\n  remove_single_field(\"axgate_r_pkts\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "05ddf455-00f4-5399-b2dd-2aaaeaae6745",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_proto"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_proto\"\nwhen\n  has_field(\"proto\")\nthen\n  remove_single_field(\"axgate_proto\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ea66c1a7-6130-5d84-81ff-e4ac9df2e063",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_rule_pri"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_rule_pri\"\nwhen\n  has_field(\"policypriority\")\nthen\n  remove_single_field(\"axgate_rule_pri\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "c8ef1d6d-cdce-5846-af61-18447091be93",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_security_lvl"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_security_lvl\"\nwhen\n  has_field(\"securitylevel\")\nthen\n  remove_single_field(\"axgate_security_lvl\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "2378ee65-8690-5bb0-a9b6-daa4505c16b6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_stime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_stime\"\nwhen\n  has_field(\"starttime\")\nthen\n  remove_single_field(\"axgate_stime\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "60f8d86f-d9ab-58cd-a136-1f260adaee88",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_etime"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_etime\"\nwhen\n  has_field(\"endtime\")\nthen\n  remove_single_field(\"axgate_etime\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "013e89a5-85ee-5a68-b672-617b5e0d0ca2",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_time"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_time\"\nwhen\n  has_field(\"eventtime\")\nthen\n  remove_single_field(\"axgate_time\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "254faefd-f8d8-5211-9183-222a1e94308a",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_host"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_host\"\nwhen\n  has_field(\"clientip\")\nthen\n  remove_single_field(\"axgate_host\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "3f32f5e3-6e44-5ffa-b157-d27eb5818223",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_local_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_local_addr\"\nwhen\n  has_field(\"localip\")\nthen\n  remove_single_field(\"axgate_local_addr\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "269e3b8e-452d-58e8-864d-b7453afb902e",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_remote_addr"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_remote_addr\"\nwhen\n  has_field(\"remoteip\")\nthen\n  remove_single_field(\"axgate_remote_addr\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "04740001-df3f-54b7-85c1-f8479fc74051",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_msg"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_msg\"\nwhen\n  has_field(\"msg\")\nthen\n  remove_single_field(\"axgate_msg\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "b185384f-c8fb-57bb-9a42-d2c966fcc90f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_detail_srczone"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_detail_srczone\"\nwhen\n  has_field(\"srczone\") AND has_field(\"detail_srczone\") AND to_string($message.srczone) == to_string($message.detail_srczone)\nthen\n  remove_single_field(\"detail_srczone\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "529d25f7-b992-5bdf-91f3-11f47829197f",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_duplicate_detail_dstzone"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_duplicate_detail_dstzone\"\nwhen\n  has_field(\"dstzone\") AND has_field(\"detail_dstzone\") AND to_string($message.dstzone) == to_string($message.detail_dstzone)\nthen\n  remove_single_field(\"detail_dstzone\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "d5e1bc7d-51e3-59bb-a37d-f2bfce951b46",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_7_action_text"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_7_action_text\"\nwhen\n  has_field(\"axgate_detail_kind\") AND to_string($message.axgate_detail_kind) == \"action\" AND to_string($message.action) == to_string($message.msg)\nthen\n  remove_single_field(\"action\");\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline_rule",
+        "version": "1"
+      },
+      "id": "ddd997ee-e4ae-547a-9468-beb4371f7551",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "axgate_r6_80_remove_duplicates"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "rule \"axgate_r6_80_remove_duplicates\"\nwhen\n  has_field(\"axgate_parse_status\") AND to_string($message.axgate_parse_status) == \"parsed\"\nthen\n  remove_multiple_fields(names: [\"axgate_detail_kind\", \"axgate_policy_action\"]);\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    },
+    {
+      "v": "1",
+      "type": {
+        "name": "pipeline",
+        "version": "1"
+      },
+      "id": "6c82652a-3c4c-5126-af05-ffb494c9f3e6",
+      "data": {
+        "title": {
+          "@type": "string",
+          "@value": "AXGATE syslog parser r6"
+        },
+        "description": {
+          "@type": "string",
+          "@value": "GeoIP string compatibility variant; original logic retained except IP output serialization."
+        },
+        "source": {
+          "@type": "string",
+          "@value": "pipeline \"AXGATE syslog parser r6\"\nstage 0 match either\n  rule \"axgate_r6_00_initialize\";\nstage 1 match either\n  rule \"axgate_r6_10_continue\";\n  rule \"axgate_r6_11_find_record\";\n  rule \"axgate_r6_12_program_message\";\n  rule \"axgate_r6_13_program_full_message\";\nstage 2 match either\n  rule \"axgate_r6_20_continue\";\n  rule \"axgate_r6_24_program_metadata\";\n  rule \"axgate_r6_21_extract_message\";\n  rule \"axgate_r6_22_extract_action\";\n  rule \"axgate_r6_23_extract_msg\";\nstage 3 match either\n  rule \"axgate_r6_30_continue\";\n  rule \"axgate_r6_3_num_sport\";\n  rule \"axgate_r6_3_num_dport\";\n  rule \"axgate_r6_3_num_nat_sport\";\n  rule \"axgate_r6_3_num_nat_dport\";\n  rule \"axgate_r6_3_num_s_pkts\";\n  rule \"axgate_r6_3_num_r_pkts\";\n  rule \"axgate_r6_3_num_s_bytes\";\n  rule \"axgate_r6_3_num_r_bytes\";\n  rule \"axgate_r6_3_num_proto\";\n  rule \"axgate_r6_3_num_rule_pri\";\n  rule \"axgate_r6_3_num_security_lvl\";\n  rule \"axgate_r6_3_ip_src\";\n  rule \"axgate_r6_3_ip_dst\";\n  rule \"axgate_r6_3_ip_nat_src\";\n  rule \"axgate_r6_3_ip_nat_dst\";\n  rule \"axgate_r6_3_ip_host\";\n  rule \"axgate_r6_3_ip_local_addr\";\n  rule \"axgate_r6_3_ip_remote_addr\";\n  rule \"axgate_r6_3_zero_nat_src\";\n  rule \"axgate_r6_3_zero_nat_dst\";\n  rule \"axgate_r6_3_time_stime\";\n  rule \"axgate_r6_3_time_etime\";\n  rule \"axgate_r6_3_time_time\";\n  rule \"axgate_r6_3_protocol_1\";\n  rule \"axgate_r6_3_protocol_2\";\n  rule \"axgate_r6_3_protocol_6\";\n  rule \"axgate_r6_3_protocol_17\";\n  rule \"axgate_r6_3_protocol_47\";\n  rule \"axgate_r6_3_protocol_50\";\n  rule \"axgate_r6_3_protocol_51\";\n  rule \"axgate_r6_3_protocol_58\";\n  rule \"axgate_r6_3_action_pass\";\n  rule \"axgate_r6_3_action_drop\";\n  rule \"axgate_r6_3_type_open\";\n  rule \"axgate_r6_3_type_close\";\n  rule \"axgate_r6_3_type_drop\";\n  rule \"axgate_r6_3_type_user_auth\";\n  rule \"axgate_r6_3_type_admin_audit\";\n  rule \"axgate_r6_3_type_vpn_tunnel\";\n  rule \"axgate_r6_3_type_dhcp\";\n  rule \"axgate_r6_3_type_imi\";\n  rule \"axgate_r6_3_type_system_unknown\";\n  rule \"axgate_r6_3_event_login\";\n  rule \"axgate_r6_3_event_logout\";\n  rule \"axgate_r6_3_event_authentication\";\n  rule \"axgate_r6_3_event_update\";\n  rule \"axgate_r6_3_event_execute\";\n  rule \"axgate_r6_3_event_change_otp_key\";\n  rule \"axgate_r6_3_event_change_password\";\n  rule \"axgate_r6_3_event_family\";\n  rule \"axgate_r6_3_auth_failure\";\n  rule \"axgate_r6_3_auth_success\";\n  rule \"axgate_r6_3_client_metadata\";\n  rule \"axgate_r6_3_vpn_peer\";\n  rule \"axgate_r6_3_geoip_detail\";\n  rule \"axgate_r6_3_session_denied_detail\";\n  rule \"axgate_r6_3_detail_interfaces\";\nstage 4 match either\n  rule \"axgate_r6_40_continue\";\n  rule \"axgate_r6_4_parsed_user_auth\";\n  rule \"axgate_r6_4_parsed_admin_audit\";\n  rule \"axgate_r6_4_parsed_vpn_tunnel\";\n  rule \"axgate_r6_4_parsed_msg\";\n  rule \"axgate_r6_41_parsed\";\n  rule \"axgate_r6_42_bytes\";\nstage 5 match either\n  rule \"axgate_r6_50_continue\";\n  rule \"axgate_r6_51_cleanup\";\nstage 6 match either\n  rule \"axgate_r6_60_canonical_fields\";\nstage 7 match either\n  rule \"axgate_r6_70_continue\";\n  rule \"axgate_r6_7_duplicate_src\";\n  rule \"axgate_r6_7_duplicate_dst\";\n  rule \"axgate_r6_7_duplicate_nat_src\";\n  rule \"axgate_r6_7_duplicate_nat_dst\";\n  rule \"axgate_r6_7_duplicate_sport\";\n  rule \"axgate_r6_7_duplicate_dport\";\n  rule \"axgate_r6_7_duplicate_nat_sport\";\n  rule \"axgate_r6_7_duplicate_nat_dport\";\n  rule \"axgate_r6_7_duplicate_s_bytes\";\n  rule \"axgate_r6_7_duplicate_r_bytes\";\n  rule \"axgate_r6_7_duplicate_s_pkts\";\n  rule \"axgate_r6_7_duplicate_r_pkts\";\n  rule \"axgate_r6_7_duplicate_proto\";\n  rule \"axgate_r6_7_duplicate_rule_pri\";\n  rule \"axgate_r6_7_duplicate_security_lvl\";\n  rule \"axgate_r6_7_duplicate_stime\";\n  rule \"axgate_r6_7_duplicate_etime\";\n  rule \"axgate_r6_7_duplicate_time\";\n  rule \"axgate_r6_7_duplicate_host\";\n  rule \"axgate_r6_7_duplicate_local_addr\";\n  rule \"axgate_r6_7_duplicate_remote_addr\";\n  rule \"axgate_r6_7_duplicate_msg\";\n  rule \"axgate_r6_7_duplicate_detail_srczone\";\n  rule \"axgate_r6_7_duplicate_detail_dstzone\";\n  rule \"axgate_r6_7_action_text\";\nstage 8 match either\n  rule \"axgate_r6_80_remove_duplicates\";\nend\n"
+        }
+      },
+      "constraints": [
+        {
+          "type": "server-version",
+          "version": ">=7.1.9"
+        }
+      ]
+    }
+  ]
+}

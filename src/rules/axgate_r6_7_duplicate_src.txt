@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_src"
+when
+  has_field("srcip")
+then
+  remove_single_field("axgate_src");
+end

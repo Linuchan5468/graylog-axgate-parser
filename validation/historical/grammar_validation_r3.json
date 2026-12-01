@@ -1,0 +1,70 @@
+{
+  "grammar_source": "Graylog 7.1.9 RuleLang.g4",
+  "antlr_interpreter": "4.9.3 Java runtime",
+  "fixed_rules_tested": 105,
+  "fixed_pipeline_tested": true,
+  "fixed_syntax_errors": [],
+  "revision_2_syntax_failures": [
+    {
+      "title": "axgate_r2_21_extract_message",
+      "errors": [
+        {
+          "line": 8,
+          "column": 27,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    },
+    {
+      "title": "axgate_r2_22_extract_action",
+      "errors": [
+        {
+          "line": 8,
+          "column": 27,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    },
+    {
+      "title": "axgate_r2_23_extract_msg",
+      "errors": [
+        {
+          "line": 8,
+          "column": 27,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    },
+    {
+      "title": "axgate_r2_3_time_stime",
+      "errors": [
+        {
+          "line": 5,
+          "column": 86,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    },
+    {
+      "title": "axgate_r2_3_time_etime",
+      "errors": [
+        {
+          "line": 5,
+          "column": 86,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    },
+    {
+      "title": "axgate_r2_3_time_time",
+      "errors": [
+        {
+          "line": 5,
+          "column": 85,
+          "message": "mismatched input ':' expecting {')', '[', ',', '.', '+', '-', '*', '/', '%', '<=', '>=', '>', '<', '==', '!=', And, Or}"
+        }
+      ]
+    }
+  ],
+  "limitation": "Actual Graylog grammar syntax only; function registry type checks and Graylog pipeline runtime are not executed."
+}

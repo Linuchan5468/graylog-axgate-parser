@@ -1,0 +1,9 @@
+rule "axgate_r6_3_client_metadata"
+when
+  has_field("axgate_username") AND has_field("axgate_action") AND regex("\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\)", to_string($message.axgate_action)).matches == true
+then
+  let r = regex("\\(os: (.*?) / real-mac: (.*?) / device-id: ([^)]+)\\)", to_string($message.axgate_action), ["os", "mac", "device_id"]);
+  set_field("axgate_client_os", to_string(r["os"]));
+  set_field("axgate_client_real_mac", to_string(r["mac"]));
+  set_field("axgate_client_device_id", to_string(r["device_id"]));
+end

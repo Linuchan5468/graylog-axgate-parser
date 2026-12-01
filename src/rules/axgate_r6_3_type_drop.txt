@@ -1,0 +1,6 @@
+rule "axgate_r6_3_type_drop"
+when
+  has_field("axgate_action") AND to_string($message.axgate_action) == "drop" AND to_string($message.axgate_oper) != "open" AND to_string($message.axgate_oper) != "close"
+then
+  set_field("axgate_log_type", "traffic_deny");
+end

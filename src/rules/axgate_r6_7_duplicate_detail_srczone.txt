@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_detail_srczone"
+when
+  has_field("srczone") AND has_field("detail_srczone") AND to_string($message.srczone) == to_string($message.detail_srczone)
+then
+  remove_single_field("detail_srczone");
+end

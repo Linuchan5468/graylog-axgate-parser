@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_local_addr"
+when
+  has_field("localip")
+then
+  remove_single_field("axgate_local_addr");
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_3_type_dhcp"
+when
+  has_field("axgate_msg") AND has_field("axgate_program") AND to_string($message.axgate_program) == "dhcpd"
+then
+  set_field("axgate_log_type", "dhcp");
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_80_remove_duplicates"
+when
+  has_field("axgate_parse_status") AND to_string($message.axgate_parse_status) == "parsed"
+then
+  remove_multiple_fields(names: ["axgate_detail_kind", "axgate_policy_action"]);
+end

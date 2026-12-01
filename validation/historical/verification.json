@@ -1,0 +1,20 @@
+{
+  "signature_samples_tested": 6,
+  "rules": 105,
+  "regex_literals_compiled_in_python": 42,
+  "checks": [
+    "explicit Boolean regex conditions",
+    "representative field equality",
+    "bare payload",
+    "comma/colon detail",
+    "tail delimiter injection",
+    "client metadata",
+    "VPN peer",
+    "Geoip/interface detail",
+    "unknown",
+    "missing final detail",
+    "sentinels",
+    "rule references"
+  ],
+  "limitation": "Python regex and field-model tests only; no Graylog DSL compilation, syslog decoder, or indexing validation."
+}

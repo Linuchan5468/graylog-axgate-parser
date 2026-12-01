@@ -1,0 +1,6 @@
+rule "axgate_r6_3_action_drop"
+when
+  has_field("axgate_action") AND to_string($message.axgate_action) == "drop"
+then
+  set_field("axgate_policy_action", "deny");
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_3_protocol_47"
+when
+  has_field("axgate_proto") AND to_string($message.axgate_proto) == "47"
+then
+  set_field("axgate_transport", "gre");
+end

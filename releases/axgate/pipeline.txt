@@ -1,0 +1,116 @@
+pipeline "AXGATE syslog parser r6"
+stage 0 match either
+  rule "axgate_r6_00_initialize";
+stage 1 match either
+  rule "axgate_r6_10_continue";
+  rule "axgate_r6_11_find_record";
+  rule "axgate_r6_12_program_message";
+  rule "axgate_r6_13_program_full_message";
+stage 2 match either
+  rule "axgate_r6_20_continue";
+  rule "axgate_r6_24_program_metadata";
+  rule "axgate_r6_21_extract_message";
+  rule "axgate_r6_22_extract_action";
+  rule "axgate_r6_23_extract_msg";
+stage 3 match either
+  rule "axgate_r6_30_continue";
+  rule "axgate_r6_3_num_sport";
+  rule "axgate_r6_3_num_dport";
+  rule "axgate_r6_3_num_nat_sport";
+  rule "axgate_r6_3_num_nat_dport";
+  rule "axgate_r6_3_num_s_pkts";
+  rule "axgate_r6_3_num_r_pkts";
+  rule "axgate_r6_3_num_s_bytes";
+  rule "axgate_r6_3_num_r_bytes";
+  rule "axgate_r6_3_num_proto";
+  rule "axgate_r6_3_num_rule_pri";
+  rule "axgate_r6_3_num_security_lvl";
+  rule "axgate_r6_3_ip_src";
+  rule "axgate_r6_3_ip_dst";
+  rule "axgate_r6_3_ip_nat_src";
+  rule "axgate_r6_3_ip_nat_dst";
+  rule "axgate_r6_3_ip_host";
+  rule "axgate_r6_3_ip_local_addr";
+  rule "axgate_r6_3_ip_remote_addr";
+  rule "axgate_r6_3_zero_nat_src";
+  rule "axgate_r6_3_zero_nat_dst";
+  rule "axgate_r6_3_time_stime";
+  rule "axgate_r6_3_time_etime";
+  rule "axgate_r6_3_time_time";
+  rule "axgate_r6_3_protocol_1";
+  rule "axgate_r6_3_protocol_2";
+  rule "axgate_r6_3_protocol_6";
+  rule "axgate_r6_3_protocol_17";
+  rule "axgate_r6_3_protocol_47";
+  rule "axgate_r6_3_protocol_50";
+  rule "axgate_r6_3_protocol_51";
+  rule "axgate_r6_3_protocol_58";
+  rule "axgate_r6_3_action_pass";
+  rule "axgate_r6_3_action_drop";
+  rule "axgate_r6_3_type_open";
+  rule "axgate_r6_3_type_close";
+  rule "axgate_r6_3_type_drop";
+  rule "axgate_r6_3_type_user_auth";
+  rule "axgate_r6_3_type_admin_audit";
+  rule "axgate_r6_3_type_vpn_tunnel";
+  rule "axgate_r6_3_type_dhcp";
+  rule "axgate_r6_3_type_imi";
+  rule "axgate_r6_3_type_system_unknown";
+  rule "axgate_r6_3_event_login";
+  rule "axgate_r6_3_event_logout";
+  rule "axgate_r6_3_event_authentication";
+  rule "axgate_r6_3_event_update";
+  rule "axgate_r6_3_event_execute";
+  rule "axgate_r6_3_event_change_otp_key";
+  rule "axgate_r6_3_event_change_password";
+  rule "axgate_r6_3_event_family";
+  rule "axgate_r6_3_auth_failure";
+  rule "axgate_r6_3_auth_success";
+  rule "axgate_r6_3_client_metadata";
+  rule "axgate_r6_3_vpn_peer";
+  rule "axgate_r6_3_geoip_detail";
+  rule "axgate_r6_3_session_denied_detail";
+  rule "axgate_r6_3_detail_interfaces";
+stage 4 match either
+  rule "axgate_r6_40_continue";
+  rule "axgate_r6_4_parsed_user_auth";
+  rule "axgate_r6_4_parsed_admin_audit";
+  rule "axgate_r6_4_parsed_vpn_tunnel";
+  rule "axgate_r6_4_parsed_msg";
+  rule "axgate_r6_41_parsed";
+  rule "axgate_r6_42_bytes";
+stage 5 match either
+  rule "axgate_r6_50_continue";
+  rule "axgate_r6_51_cleanup";
+stage 6 match either
+  rule "axgate_r6_60_canonical_fields";
+stage 7 match either
+  rule "axgate_r6_70_continue";
+  rule "axgate_r6_7_duplicate_src";
+  rule "axgate_r6_7_duplicate_dst";
+  rule "axgate_r6_7_duplicate_nat_src";
+  rule "axgate_r6_7_duplicate_nat_dst";
+  rule "axgate_r6_7_duplicate_sport";
+  rule "axgate_r6_7_duplicate_dport";
+  rule "axgate_r6_7_duplicate_nat_sport";
+  rule "axgate_r6_7_duplicate_nat_dport";
+  rule "axgate_r6_7_duplicate_s_bytes";
+  rule "axgate_r6_7_duplicate_r_bytes";
+  rule "axgate_r6_7_duplicate_s_pkts";
+  rule "axgate_r6_7_duplicate_r_pkts";
+  rule "axgate_r6_7_duplicate_proto";
+  rule "axgate_r6_7_duplicate_rule_pri";
+  rule "axgate_r6_7_duplicate_security_lvl";
+  rule "axgate_r6_7_duplicate_stime";
+  rule "axgate_r6_7_duplicate_etime";
+  rule "axgate_r6_7_duplicate_time";
+  rule "axgate_r6_7_duplicate_host";
+  rule "axgate_r6_7_duplicate_local_addr";
+  rule "axgate_r6_7_duplicate_remote_addr";
+  rule "axgate_r6_7_duplicate_msg";
+  rule "axgate_r6_7_duplicate_detail_srczone";
+  rule "axgate_r6_7_duplicate_detail_dstzone";
+  rule "axgate_r6_7_action_text";
+stage 8 match either
+  rule "axgate_r6_80_remove_duplicates";
+end

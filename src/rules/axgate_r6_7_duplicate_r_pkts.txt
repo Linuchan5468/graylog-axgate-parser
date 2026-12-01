@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_r_pkts"
+when
+  has_field("rcvdpkt")
+then
+  remove_single_field("axgate_r_pkts");
+end

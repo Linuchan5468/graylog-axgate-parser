@@ -1,0 +1,13 @@
+rule "axgate_r6_23_extract_msg"
+when
+  has_field("axgate_record") AND regex("^ver:[0-9]+,msg:", to_string($message.axgate_record)).matches == true AND regex("(?s)^(.*?),msg:(.*)$", to_string($message.axgate_record)).matches == true
+then
+  let r = regex("(?s)^(.*?),msg:(.*)$", to_string($message.axgate_record), ["kv", "detail"]);
+  let safe_kv = regex_replace("(^|,)connect-reason:", to_string(r["kv"]), "$1connect_reason:");
+  let fields = key_value(value: safe_kv, delimiters: ",", kv_delimiters: ":", ignore_empty_values: false, allow_dup_keys: true, handle_dup_keys: "take_first");
+  set_fields(fields: fields, prefix: "axgate_");
+  set_field("axgate_detail", to_string(r["detail"]));
+  set_field("axgate_detail_kind", "msg");
+  set_field("axgate_parse_status", "partial");
+  set_field("axgate_msg", to_string(r["detail"]));
+end

@@ -1,0 +1,6 @@
+rule "axgate_r6_7_duplicate_etime"
+when
+  has_field("endtime")
+then
+  remove_single_field("axgate_etime");
+end

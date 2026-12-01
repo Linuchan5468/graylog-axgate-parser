@@ -1,0 +1,6 @@
+rule "axgate_r6_3_num_s_bytes"
+when
+  has_field("axgate_s_bytes") AND regex("^[0-9]{1,18}$", to_string($message.axgate_s_bytes)).matches == true
+then
+  set_field("axgate_sent_bytes", to_long($message.axgate_s_bytes));
+end
